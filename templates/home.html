@@ -1,0 +1,446 @@
+
+{% extends 'base.html' %}
+
+{% block title %}GASLINK KISII | LPG Marketplace{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <div class="hero-text">
+        <span class="eyebrow">YOUR LPG MARKETPLACE IN KISII</span>
+
+        <h1>Gas Made Simple.<br>
+            <span>Delivered to Your Door.</span>
+        </h1>
+
+        <p>
+            Discover LPG refills, gas cylinders and accessories from
+            vendors around Kisii. Shop conveniently and arrange delivery
+            through GASLINK KISII.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'products:list' %}" class="btn">
+                Explore Products →
+            </a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:dashboard' %}"
+                   class="btn btn-outline">
+                    Go to Dashboard
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}"
+                   class="btn btn-outline">
+                    Create Account
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="hero-benefits">
+            <span>✓ Local vendors</span>
+            <span>✓ Convenient shopping</span>
+            <span>✓ Delivery tracking</span>
+        </div>
+    </div>
+
+    <div class="hero-panel">
+        <div class="flame">🔥</div>
+        <h2>GASLINK KISII</h2>
+        <p>Connecting customers with trusted LPG vendors.</p>
+        <span>Reliable LPG Access</span>
+    </div>
+
+</section>
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2>Everything You Need in One Place</h2>
+        <p>Access LPG products and services through one convenient platform.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div>🔥</div>
+            <h3>Gas Refills</h3>
+            <p>Find LPG refills from participating vendors.</p>
+            <a href="{% url 'products:list' %}">Browse products →</a>
+        </div>
+
+        <div class="service-card">
+            <div>🛢️</div>
+            <h3>Gas Cylinders</h3>
+            <p>Explore cylinder products and exchange options.</p>
+            <a href="{% url 'products:list' %}">View cylinders →</a>
+        </div>
+
+        <div class="service-card">
+            <div>🚚</div>
+            <h3>Home Delivery</h3>
+            <p>Arrange delivery and follow your order progress.</p>
+            <a href="{% url 'accounts:login' %}">Get started →</a>
+        </div>
+
+        <div class="service-card">
+            <div>🏪</div>
+            <h3>Local Vendors</h3>
+            <p>Discover businesses participating in GASLINK.</p>
+            <a href="{% url 'vendors:list' %}">Find vendors →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="featured-section">
+
+    <div class="section-heading">
+        <span>MARKETPLACE</span>
+        <h2>Featured Products</h2>
+        <p>Explore products listed by our vendors.</p>
+    </div>
+
+    {% if featured_products %}
+        <div class="featured-grid">
+
+            {% for product in featured_products %}
+                <div class="featured-card">
+
+                    <div class="featured-image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            <span>🔥</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="featured-info">
+                        <small>{{ product.category.name }}</small>
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.vendor.business_name }}</p>
+
+                        <strong>
+                            KSh {{ product.price|floatformat:2 }}
+                        </strong>
+
+                        <a href="{% url 'products:detail' product.pk %}"
+                           class="btn">
+                            View Product
+                        </a>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="empty-featured">
+            <h3>Products will appear here</h3>
+            <p>Our marketplace will showcase available products here.</p>
+            <a href="{% url 'products:list' %}" class="btn">
+                Browse Products
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+
+<section class="vendor-callout">
+    <div>
+        <span>GROW YOUR BUSINESS</span>
+        <h2>Are You an LPG Vendor in Kisii?</h2>
+        <p>
+            Register your business, list your products and reach more
+            customers through GASLINK KISII.
+        </p>
+    </div>
+
+    {% if user.is_authenticated and user.role == 'VENDOR' %}
+        <a href="{% url 'vendors:dashboard' %}" class="btn">
+            Vendor Dashboard
+        </a>
+    {% else %}
+        <a href="{% url 'vendors:register' %}" class="btn">
+            Register Your Business
+        </a>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+.home-hero {
+    background: linear-gradient(120deg, #e6f4ea, #f5faf6);
+    border-radius: 17px;
+    padding: 65px 6%;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 65px;
+}
+
+.eyebrow, .section-heading > span,
+.vendor-callout > div > span {
+    color: #087443;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    font-size: 11px;
+}
+
+.hero-text h1 {
+    font-size: clamp(35px, 5vw, 53px);
+    line-height: 1.15;
+    margin: 17px 0;
+    color: #173e2b;
+}
+
+.hero-text h1 span {
+    color: #087443;
+}
+
+.hero-text > p {
+    color: #64756a;
+    max-width: 560px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    color: #456451;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-panel {
+    background: #087443;
+    color: white;
+    min-height: 290px;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-panel .flame {
+    font-size: 75px;
+}
+
+.hero-panel h2 {
+    margin-top: 10px;
+    font-size: 26px;
+}
+
+.hero-panel p {
+    color: #d9eee1;
+    font-size: 13px;
+    margin: 8px 0 20px;
+}
+
+.hero-panel > span {
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 25px;
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+.home-section, .featured-section {
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: #718078;
+    font-size: 13px;
+}
+
+.service-grid, .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-card, .featured-card {
+    background: white;
+    border: 1px solid #e2eae5;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.service-card:hover, .featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(20,60,40,0.08);
+}
+
+.service-card > div {
+    font-size: 33px;
+    margin-bottom: 13px;
+}
+
+.service-card h3 {
+    margin-bottom: 7px;
+    font-size: 17px;
+}
+
+.service-card p {
+    color: #718078;
+    font-size: 13px;
+    min-height: 55px;
+}
+
+.service-card a {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.featured-card {
+    padding: 0;
+}
+
+.featured-image {
+    height: 160px;
+    background: #edf5ef;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.featured-image span {
+    font-size: 55px;
+}
+
+.featured-info {
+    padding: 17px;
+}
+
+.featured-info small {
+    color: #087443;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.featured-info h3 {
+    margin: 7px 0;
+    font-size: 16px;
+}
+
+.featured-info p {
+    color: #718078;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.featured-info strong {
+    display: block;
+    color: #087443;
+    margin-bottom: 12px;
+}
+
+.featured-info .btn {
+    width: 100%;
+    font-size: 12px;
+}
+
+.empty-featured {
+    text-align: center;
+    background: white;
+    border: 1px dashed #cbd9cf;
+    padding: 40px 20px;
+    border-radius: 12px;
+}
+
+.empty-featured p {
+    color: #718078;
+    margin: 8px 0 17px;
+}
+
+.vendor-callout {
+    background: #103d2a;
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.vendor-callout h2 {
+    margin: 8px 0;
+}
+
+.vendor-callout p {
+    color: #c1d7c9;
+    font-size: 13px;
+    max-width: 650px;
+}
+
+.vendor-callout .btn {
+    background: white;
+    color: #087443;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid, .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .home-hero {
+        padding: 35px 20px;
+    }
+
+    .service-grid, .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vendor-callout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+{% endblock %}

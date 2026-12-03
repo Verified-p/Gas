@@ -3,7 +3,10 @@ from django import forms
 from .models import Vendor
 
 
+
+
 class VendorRegistrationForm(forms.ModelForm):
+
 
     class Meta:
         model = Vendor
@@ -49,6 +52,7 @@ class VendorRegistrationForm(forms.ModelForm):
             }),
         }
 
+
     def clean_phone_number(self):
         phone = self.cleaned_data['phone_number'].strip()
 
@@ -58,3 +62,5 @@ class VendorRegistrationForm(forms.ModelForm):
             )
 
         return phone
+    
+

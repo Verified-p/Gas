@@ -1,0 +1,64 @@
+
+{% if messages %}
+<div class="messages-container">
+
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}">
+            <span>{{ message }}</span>
+
+            <button type="button"
+                    class="alert-close"
+                    onclick="this.parentElement.remove()"
+                    aria-label="Close">
+                &times;
+            </button>
+        </div>
+    {% endfor %}
+
+</div>
+
+<style>
+    .messages-container {
+        margin-bottom: 20px;
+    }
+
+    .alert {
+        padding: 13px 16px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background: #e5f5eb;
+        color: #176638;
+    }
+
+    .alert-error, .alert-danger {
+        background: #fdeaea;
+        color: #a51f1f;
+    }
+
+    .alert-warning {
+        background: #fff6df;
+        color: #805b00;
+    }
+
+    .alert-info {
+        background: #e8f2fc;
+        color: #205b91;
+    }
+
+    .alert-close {
+        background: transparent;
+        border: none;
+        color: inherit;
+        font-size: 22px;
+        cursor: pointer;
+    }
+</style>
+{% endif %}

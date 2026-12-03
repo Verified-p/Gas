@@ -7,135 +7,278 @@
 
     <title>{% block title %}GASLINK KISII{% endblock %}</title>
 
+    <meta name="description" content="GASLINK KISII - Your trusted LPG marketplace in Kisii.">
+
     <style>
+        :root {
+            --primary: #087443;
+            --primary-dark: #065b35;
+            --primary-light: #e8f5ed;
+            --sidebar-bg: #103d2a;
+            --page-bg: #f5f8f6;
+            --white: #ffffff;
+            --text: #26352d;
+            --muted: #718078;
+            --border: #e2eae5;
+            --danger: #c62828;
+            --success: #087443;
+            --warning: #b7791f;
+            --shadow: 0 4px 15px rgba(20,60,40,0.06);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
-            color: #263238;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
             line-height: 1.6;
-        }
-
-        nav {
-            background: #087443;
-            color: white;
-            padding: 16px 7%;
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            flex-direction: column;
         }
 
-        nav a {
-            color: white;
+        a {
+            color: var(--primary);
             text-decoration: none;
-            margin-left: 15px;
         }
 
-        .logo {
-            font-size: 21px;
-            font-weight: bold;
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
         }
 
-        .container {
+        button {
+            cursor: pointer;
+        }
+
+        /* Authenticated application layout */
+
+        .app-layout {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .app-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        /* Public website layout */
+
+        .public-main {
+            flex: 1;
             width: 90%;
-            max-width: 1100px;
-            margin: 35px auto;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 35px 0 50px;
         }
+
+        /* General cards */
 
         .card {
-            background: white;
-            padding: 28px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
         }
 
-        input, select, textarea {
-            width: 100%;
-            padding: 11px;
-            margin: 7px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+        /* Buttons */
 
-        button, .btn {
-            background: #087443;
-            color: white;
-            border: none;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             padding: 11px 18px;
-            border-radius: 5px;
+            border: none;
+            border-radius: 7px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
             cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
+            transition: 0.2s ease;
         }
 
-        button:hover, .btn:hover {
-            background: #065b35;
+        .btn:hover {
+            background: var(--primary-dark);
+            color: white;
         }
 
-        .message {
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Forms */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
             padding: 12px;
-            margin-bottom: 15px;
-            background: #e3f5e9;
-            border-radius: 5px;
+            border: 1px solid #d5dfd8;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(8,116,67,0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
         }
 
         .errorlist {
-            color: #c62828;
+            color: var(--danger);
             margin: 5px 0 10px 20px;
+            font-size: 13px;
         }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #666;
+        /* Tables */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f0f6f2;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        /* Status badges */
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Text utilities */
+
+        .text-muted {
+            color: var(--muted);
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 800px) {
+            .app-layout {
+                flex-direction: column;
+            }
+
+            .app-main {
+                padding: 20px 15px;
+            }
+
+            .public-main {
+                width: 94%;
+                padding-top: 25px;
+            }
+        }
+
+        /* Page-specific CSS */
+
+        {% block extra_css %}{% endblock %}
     </style>
-
-    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-    <nav>
-        <a href="/" class="logo">GASLINK KISII</a>
+    <!-- Global navigation -->
+    {% include 'includes/navbar.html' %}
 
-        <div>
-            {% if user.is_authenticated %}
-                <a href="{% url 'accounts:profile' %}">My Profile</a>
+    <!-- Authenticated layout wrapper -->
+    {% if user.is_authenticated %}
+        <div class="app-layout">
+            {% include 'includes/sidebar.html' %}
+    {% endif %}
 
-                <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit">Logout</button>
-                </form>
-            {% else %}
-                <a href="{% url 'accounts:login' %}">Login</a>
-                <a href="{% url 'accounts:register' %}">Register</a>
-            {% endif %}
-        </div>
-    </nav>
+    <!-- Shared page content: works for logged-in and logged-out users -->
+    <main class="{% if user.is_authenticated %}app-main{% else %}public-main{% endif %}">
 
-    <main class="container">
+        {% include 'includes/messages.html' %}
 
-        {% if messages %}
-            {% for message in messages %}
-                <div class="message">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
-
-        {% block content %}{% endblock %}
+        {% block content %}
+        {% endblock %}
 
     </main>
 
-    <footer>
-        &copy; {% now "Y" %} GASLINK KISII. All rights reserved.
-    </footer>
+    <!-- Close authenticated layout -->
+    {% if user.is_authenticated %}
+        </div>
+    {% endif %}
+
+    <!-- Global footer -->
+    {% include 'includes/footer.html' %}
+
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
 
 </body>
 </html>

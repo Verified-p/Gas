@@ -1,46 +1,51 @@
 
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.shortcuts import render, redirect, get_object_or_404
-from django.db.models import Q
+from django.db.models import Q, Count
 
 from vendors.models import Vendor
 from .models import Product, ProductCategory
 from .forms import ProductForm
 
 
-def get_approved_vendor(user):
-    """
-    Return the logged-in user's approved vendor business.
-    """
+# --------------------------------------------------
+# APPROVED VENDOR CHECK
+# --------------------------------------------------
 
+def get_approved_vendor(user):
     try:
         vendor = user.vendor
     except Vendor.DoesNotExist:
         raise PermissionDenied(
-            'You do not have a registered vendor account.'
+            "You must register as a vendor before managing products."
         )
 
     if vendor.status != Vendor.Status.APPROVED:
         raise PermissionDenied(
-            'Your vendor account has not been approved.'
+            "Your vendor account must be approved before managing products."
         )
 
     return vendor
 
 
+# --------------------------------------------------
+# PRODUCT LIST
+# --------------------------------------------------
+
 def product_list(request):
-
     products = Product.objects.filter(
-        vendor__status=Vendor.Status.APPROVED,
         is_available=True,
-        stock_quantity__gt=0
-    ).select_related('vendor', 'category')
+        stock_quantity__gt=0,
+        vendor__status=Vendor.Status.APPROVED
+    ).select_related(
+        'vendor',
+        'category'
+    )
 
-    search_query = request.GET.get('q', '').strip()
+    search_query = request.GET.get('search', '').strip()
     category_id = request.GET.get('category', '').strip()
-    product_type = request.GET.get('type', '').strip()
 
     if search_query:
         products = products.filter(
@@ -51,45 +56,56 @@ def product_list(request):
         )
 
     if category_id:
-        products = products.filter(
-            category_id=category_id
-        )
-
-    valid_types = Product.ProductType.values
-
-    if product_type in valid_types:
-        products = products.filter(
-            product_type=product_type
-        )
+        products = products.filter(category_id=category_id)
 
     categories = ProductCategory.objects.all()
 
-    return render(request, 'products/product_list.html', {
+    context = {
         'products': products,
         'categories': categories,
         'search_query': search_query,
         'selected_category': category_id,
-        'selected_type': product_type,
-        'product_types': Product.ProductType.choices,
-    })
+    }
 
+    return render(request, 'product_list.html', context)
+
+
+# --------------------------------------------------
+# PRODUCT DETAILS
+# --------------------------------------------------
 
 def product_detail(request, pk):
-
     product = get_object_or_404(
         Product.objects.select_related('vendor', 'category'),
         pk=pk,
+        is_available=True,
+        stock_quantity__gt=0,
         vendor__status=Vendor.Status.APPROVED
     )
 
-    return render(request, 'products/product_detail.html', {
-        'product': product
-    })
+    related_products = Product.objects.filter(
+        category=product.category,
+        is_available=True,
+        stock_quantity__gt=0,
+        vendor__status=Vendor.Status.APPROVED
+    ).exclude(
+        pk=product.pk
+    )[:4]
 
+    context = {
+        'product': product,
+        'related_products': related_products,
+    }
+
+    return render(request, 'product_detail.html', context)
+
+
+# --------------------------------------------------
+# CREATE PRODUCT
+# --------------------------------------------------
 
 @login_required
 def product_create(request):
-
     vendor = get_approved_vendor(request.user)
 
     if request.method == 'POST':
@@ -105,25 +121,29 @@ def product_create(request):
 
             messages.success(
                 request,
-                'Your product has been added successfully.'
+                'Product added successfully!'
             )
 
             return redirect(
                 'products:detail',
                 pk=product.pk
             )
-
     else:
         form = ProductForm()
 
-    return render(request, 'products/product_create.html', {
-        'form': form
-    })
+    return render(
+        request,
+        'product_create.html',
+        {'form': form}
+    )
 
+
+# --------------------------------------------------
+# EDIT PRODUCT
+# --------------------------------------------------
 
 @login_required
 def product_edit(request, pk):
-
     vendor = get_approved_vendor(request.user)
 
     product = get_object_or_404(
@@ -144,27 +164,47 @@ def product_edit(request, pk):
 
             messages.success(
                 request,
-                'Product updated successfully.'
+                'Product updated successfully!'
             )
 
             return redirect(
                 'products:detail',
                 pk=product.pk
             )
-
     else:
         form = ProductForm(instance=product)
 
-    return render(request, 'products/product_edit.html', {
+    context = {
         'form': form,
-        'product': product
-    })
+        'product': product,
+    }
 
+    return render(
+        request,
+        'product_edit.html',
+        context
+    )
+
+
+# --------------------------------------------------
+# PRODUCT CATEGORIES
+# --------------------------------------------------
 
 def categories_view(request):
+    categories = ProductCategory.objects.annotate(
+        product_count=Count(
+            'products',
+            filter=Q(
+                products__is_available=True,
+                products__stock_quantity__gt=0,
+                products__vendor__status=Vendor.Status.APPROVED
+            ),
+            distinct=True
+        )
+    )
 
-    categories = ProductCategory.objects.all()
-
-    return render(request, 'products/categories.html', {
-        'categories': categories
-    })
+    return render(
+        request,
+        'categories.html',
+        {'categories': categories}
+    )

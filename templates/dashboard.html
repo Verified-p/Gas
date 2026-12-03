@@ -1,0 +1,1339 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+
+.dashboard-page {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* WELCOME SECTION */
+
+.dashboard-welcome {
+    background: linear-gradient(120deg, #087443, #105d39);
+    color: white;
+    border-radius: 14px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-welcome span {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    color: #c7e7d2;
+    font-weight: 700;
+}
+
+.dashboard-welcome h1 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.dashboard-welcome p {
+    color: #d6eadc;
+    font-size: 13px;
+}
+
+.role-label {
+    padding: 9px 15px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* SECTION HEADINGS */
+
+.dashboard-section {
+    margin-bottom: 32px;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    color: #26352d;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #718078;
+    margin-top: 3px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2eae5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20,60,40,0.04);
+}
+
+.stat-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-card-label {
+    color: #718078;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #e8f5ed;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-top: 13px;
+    color: #26352d;
+}
+
+.stat-card small {
+    color: #718078;
+    font-size: 11px;
+}
+
+/* QUICK ACCESS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    display: block;
+    background: white;
+    padding: 21px;
+    border: 1px solid #e2eae5;
+    border-radius: 12px;
+    color: #26352d;
+    transition: 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: #a9d4b8;
+    box-shadow: 0 8px 20px rgba(20,60,40,0.07);
+    color: #26352d;
+}
+
+.dashboard-card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background: #e8f5ed;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.dashboard-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.dashboard-card p {
+    color: #718078;
+    font-size: 12px;
+    min-height: 38px;
+}
+
+.dashboard-card > span {
+    display: inline-block;
+    margin-top: 10px;
+    color: #087443;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* TABLES */
+
+.dashboard-table-card {
+    background: white;
+    border: 1px solid #e2eae5;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.table-header {
+    padding: 19px 21px;
+    border-bottom: 1px solid #e2eae5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.table-header h3 {
+    font-size: 16px;
+}
+
+.table-header p {
+    font-size: 12px;
+    color: #718078;
+    margin-top: 3px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 13px 17px;
+    text-align: left;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 12px;
+}
+
+.dashboard-table th {
+    background: #f7faf8;
+    color: #718078;
+    font-weight: 700;
+}
+
+.dashboard-table td {
+    color: #39483f;
+}
+
+.dashboard-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUS LABELS */
+
+.status-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf2ef;
+    color: #526158;
+    white-space: nowrap;
+}
+
+.status-paid,
+.status-delivered,
+.status-approved,
+.status-completed {
+    background: #e5f5eb;
+    color: #087443;
+}
+
+.status-pending,
+.status-unpaid {
+    background: #fff4dc;
+    color: #946200;
+}
+
+.status-failed,
+.status-cancelled,
+.status-rejected {
+    background: #fdeaea;
+    color: #b42318;
+}
+
+.status-processing,
+.status-in-transit,
+.status-assigned,
+.status-confirmed,
+.status-picked-up {
+    background: #e9f1ff;
+    color: #2456a6;
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+    padding: 28px 20px;
+    text-align: center;
+    color: #718078;
+    font-size: 13px;
+}
+
+.empty-state strong {
+    display: block;
+    color: #26352d;
+    margin-bottom: 5px;
+}
+
+/* ACCOUNT SUMMARY */
+
+.account-summary {
+    background: white;
+    border: 1px solid #e2eae5;
+    border-radius: 12px;
+    padding: 23px;
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.account-summary h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.account-summary p {
+    font-size: 13px;
+    color: #718078;
+    margin: 5px 0;
+}
+
+.dashboard-link {
+    color: #087443;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid,
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .account-summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- WELCOME SECTION -->
+
+    <section class="dashboard-welcome">
+        <div>
+            <span>GASLINK KISII WORKSPACE</span>
+
+            <h1>
+                Welcome back,
+                {{ request.user.first_name|default:request.user.username }}!
+            </h1>
+
+            <p>
+                Here's an overview of your GASLINK KISII activities.
+            </p>
+        </div>
+
+        <div class="role-label">
+            {{ request.user.get_role_display }}
+        </div>
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- CUSTOMER DASHBOARD -->
+    <!-- ================================= -->
+
+    {% if dashboard_role == 'CUSTOMER' %}
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>My Overview</h2>
+                <p>Your shopping and order activity.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Orders</span>
+                        <div class="stat-icon">🧾</div>
+                    </div>
+                    <h3>{{ total_orders }}</h3>
+                    <small>All your orders</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Pending Orders</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <h3>{{ pending_orders }}</h3>
+                    <small>Awaiting processing</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Completed Orders</span>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <h3>{{ completed_orders }}</h3>
+                    <small>Successfully completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Spent</span>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                    <h3>KSh {{ total_spent|floatformat:2 }}</h3>
+                    <small>Orders marked as paid</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Quick Access</h2>
+                <p>Access your GASLINK services.</p>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <a href="{% url 'products:list' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">🛍️</div>
+                    <h3>Browse Products</h3>
+                    <p>Explore LPG refills, cylinders and accessories.</p>
+                    <span>Explore marketplace →</span>
+                </a>
+
+                <a href="{% url 'vendors:list' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">🏪</div>
+                    <h3>Find Vendors</h3>
+                    <p>Discover LPG businesses around Kisii.</p>
+                    <span>View vendors →</span>
+                </a>
+
+                <a href="{% url 'accounts:profile' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Manage your personal account information.</p>
+                    <span>View profile →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER RECENT ORDERS -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>My Recent Orders</h3>
+                        <p>Your latest purchases.</p>
+                    </div>
+                </div>
+
+                {% if recent_orders %}
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Order Reference</th>
+                                    <th>Vendor</th>
+                                    <th>Amount</th>
+                                    <th>Order Status</th>
+                                    <th>Payment</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for order in recent_orders %}
+                                    <tr>
+                                        <td>{{ order.order_number|truncatechars:13 }}</td>
+                                        <td>{{ order.vendor.business_name }}</td>
+                                        <td>KSh {{ order.total_amount|floatformat:2 }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ order.status|lower }}">
+                                                {{ order.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="status-pill status-{{ order.payment_status|lower }}">
+                                                {{ order.get_payment_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="empty-state">
+                        <strong>No orders yet</strong>
+                        Your purchases will appear here when you place an order.
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+    <!-- ================================= -->
+    <!-- VENDOR DASHBOARD -->
+    <!-- ================================= -->
+
+    {% elif dashboard_role == 'VENDOR' %}
+
+        {% if vendor_profile_missing %}
+
+            <div class="dashboard-table-card">
+                <div class="empty-state">
+                    <strong>Vendor profile not found</strong>
+                    Your account does not currently have a registered vendor profile.
+                    Please contact the administrator.
+                </div>
+            </div>
+
+        {% else %}
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>{{ vendor.business_name }} Overview</h2>
+                    <p>Monitor your products, stock and business orders.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Total Products</span>
+                            <div class="stat-icon">📦</div>
+                        </div>
+                        <h3>{{ total_products }}</h3>
+                        <small>Products registered</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Available Products</span>
+                            <div class="stat-icon">✅</div>
+                        </div>
+                        <h3>{{ available_products }}</h3>
+                        <small>Marked as available</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Out of Stock</span>
+                            <div class="stat-icon">⚠️</div>
+                        </div>
+                        <h3>{{ out_of_stock_products }}</h3>
+                        <small>Products with zero stock</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Total Orders</span>
+                            <div class="stat-icon">🧾</div>
+                        </div>
+                        <h3>{{ total_orders }}</h3>
+                        <small>Orders received</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Pending Orders</span>
+                            <div class="stat-icon">⏳</div>
+                        </div>
+                        <h3>{{ pending_orders }}</h3>
+                        <small>Awaiting action</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Processing Orders</span>
+                            <div class="stat-icon">🔄</div>
+                        </div>
+                        <h3>{{ processing_orders }}</h3>
+                        <small>Currently processing</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Completed Orders</span>
+                            <div class="stat-icon">🏁</div>
+                        </div>
+                        <h3>{{ completed_orders }}</h3>
+                        <small>Orders completed</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-card-label">Paid Sales</span>
+                            <div class="stat-icon">💰</div>
+                        </div>
+                        <h3>KSh {{ total_sales|floatformat:2 }}</h3>
+                        <small>{{ paid_orders }} paid orders</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Business Management</h2>
+                    <p>Manage your LPG store.</p>
+                </div>
+
+                <div class="dashboard-cards">
+
+                    <a href="{% url 'products:create' %}" class="dashboard-card">
+                        <div class="dashboard-card-icon">➕</div>
+                        <h3>Add Product</h3>
+                        <p>List a new LPG product in your store.</p>
+                        <span>Create product →</span>
+                    </a>
+
+                    <a href="{% url 'products:list' %}" class="dashboard-card">
+                        <div class="dashboard-card-icon">📦</div>
+                        <h3>Products</h3>
+                        <p>Browse products listed on the marketplace.</p>
+                        <span>View products →</span>
+                    </a>
+
+                    <a href="{% url 'orders:vendor_order_list' %}" class="dashboard-card">
+                        <div class="dashboard-card-icon">🧾</div>
+                        <h3>Customer Orders</h3>
+                        <p>Review and manage customer orders.</p>
+                        <span>View orders →</span>
+                    </a>
+
+                    <a href="{% url 'vendors:profile' %}" class="dashboard-card">
+                        <div class="dashboard-card-icon">🏢</div>
+                        <h3>Business Profile</h3>
+                        <p>View your registered business details.</p>
+                        <span>View business →</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- VENDOR RECENT ORDERS -->
+
+            <section class="dashboard-section">
+
+                <div class="dashboard-table-card">
+
+                    <div class="table-header">
+                        <div>
+                            <h3>Recent Customer Orders</h3>
+                            <p>The latest orders received by your business.</p>
+                        </div>
+
+                        <a href="{% url 'orders:vendor_order_list' %}" class="dashboard-link">
+                            View all orders →
+                        </a>
+                    </div>
+
+                    {% if recent_orders %}
+
+                        <div class="table-wrapper">
+                            <table class="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order Reference</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for order in recent_orders %}
+                                        <tr>
+                                            <td>{{ order.order_number|truncatechars:13 }}</td>
+                                            <td>{{ order.customer.username }}</td>
+                                            <td>KSh {{ order.total_amount|floatformat:2 }}</td>
+                                            <td>
+                                                <span class="status-pill status-{{ order.status|lower }}">
+                                                    {{ order.get_status_display }}
+                                                </span>
+                                            </td>
+                                            <td>{{ order.created_at|date:"d M Y" }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    {% else %}
+                        <div class="empty-state">
+                            <strong>No customer orders yet</strong>
+                            Orders received by your business will appear here.
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- VENDOR RECENT PRODUCTS -->
+
+            <section class="dashboard-section">
+
+                <div class="dashboard-table-card">
+
+                    <div class="table-header">
+                        <div>
+                            <h3>Recently Added Products</h3>
+                            <p>Your latest product listings.</p>
+                        </div>
+                    </div>
+
+                    {% if recent_products %}
+
+                        <div class="table-wrapper">
+                            <table class="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Availability</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for product in recent_products %}
+                                        <tr>
+                                            <td>{{ product.name }}</td>
+                                            <td>{{ product.category.name }}</td>
+                                            <td>KSh {{ product.price|floatformat:2 }}</td>
+                                            <td>{{ product.stock_quantity }}</td>
+                                            <td>
+                                                {% if product.in_stock %}
+                                                    <span class="status-pill status-approved">In Stock</span>
+                                                {% else %}
+                                                    <span class="status-pill status-failed">Unavailable</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    {% else %}
+                        <div class="empty-state">
+                            <strong>No products listed</strong>
+                            Add your first product to start building your store.
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+    <!-- ================================= -->
+    <!-- RIDER DASHBOARD -->
+    <!-- ================================= -->
+
+    {% elif dashboard_role == 'RIDER' %}
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Delivery Overview</h2>
+                <p>Monitor your assigned delivery activities.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Deliveries</span>
+                        <div class="stat-icon">🚚</div>
+                    </div>
+                    <h3>{{ total_deliveries }}</h3>
+                    <small>All assigned deliveries</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Assigned</span>
+                        <div class="stat-icon">📋</div>
+                    </div>
+                    <h3>{{ assigned_deliveries_count }}</h3>
+                    <small>Awaiting pickup</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">In Transit</span>
+                        <div class="stat-icon">🏍️</div>
+                    </div>
+                    <h3>{{ in_transit_deliveries }}</h3>
+                    <small>Currently on the way</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Delivered</span>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <h3>{{ completed_deliveries }}</h3>
+                    <small>Successfully delivered</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Picked Up</span>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <h3>{{ picked_up_deliveries }}</h3>
+                    <small>Collected from vendors</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Failed Deliveries</span>
+                        <div class="stat-icon">⚠️</div>
+                    </div>
+                    <h3>{{ failed_deliveries }}</h3>
+                    <small>Unsuccessful deliveries</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-cards">
+
+                <a href="{% url 'deliveries:assigned_deliveries' %}"
+                   class="dashboard-card">
+                    <div class="dashboard-card-icon">🚚</div>
+                    <h3>Assigned Deliveries</h3>
+                    <p>View your delivery assignments and customer details.</p>
+                    <span>View deliveries →</span>
+                </a>
+
+                <a href="{% url 'accounts:profile' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Manage your rider account information.</p>
+                    <span>View profile →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIDER RECENT DELIVERIES -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Recent Deliveries</h3>
+                        <p>Your latest assigned delivery records.</p>
+                    </div>
+                </div>
+
+                {% if recent_deliveries %}
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Tracking Number</th>
+                                    <th>Customer</th>
+                                    <th>Destination</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for delivery in recent_deliveries %}
+                                    <tr>
+                                        <td>{{ delivery.tracking_number|truncatechars:13 }}</td>
+                                        <td>{{ delivery.recipient_name }}</td>
+                                        <td>{{ delivery.delivery_town }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ delivery.status|lower }}">
+                                                {{ delivery.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ delivery.created_at|date:"d M Y" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="empty-state">
+                        <strong>No deliveries assigned</strong>
+                        Your delivery assignments will appear here.
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+    <!-- ================================= -->
+    <!-- ADMINISTRATOR DASHBOARD -->
+    <!-- ================================= -->
+
+    {% elif dashboard_role == 'ADMIN' %}
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Platform Overview</h2>
+                <p>Live statistics from the GASLINK KISII database.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Users</span>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <h3>{{ total_users }}</h3>
+                    <small>Registered accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Vendors</span>
+                        <div class="stat-icon">🏪</div>
+                    </div>
+                    <h3>{{ total_vendors }}</h3>
+                    <small>{{ approved_vendors }} approved</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Products</span>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <h3>{{ total_products }}</h3>
+                    <small>{{ available_products }} marked available</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Orders</span>
+                        <div class="stat-icon">🧾</div>
+                    </div>
+                    <h3>{{ total_orders }}</h3>
+                    <small>All recorded orders</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Paid Revenue</span>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                    <h3>KSh {{ total_revenue|floatformat:2 }}</h3>
+                    <small>Orders marked as paid</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Total Deliveries</span>
+                        <div class="stat-icon">🚚</div>
+                    </div>
+                    <h3>{{ total_deliveries }}</h3>
+                    <small>{{ active_deliveries }} active</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Pending Vendors</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <h3>{{ pending_vendors }}</h3>
+                    <small>Awaiting approval</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-card-label">Completed Deliveries</span>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <h3>{{ completed_deliveries }}</h3>
+                    <small>Successfully delivered</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN QUICK ACCESS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Platform Management</h2>
+                <p>Manage the different areas of GASLINK KISII.</p>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <a href="/admin/" class="dashboard-card">
+                    <div class="dashboard-card-icon">⚙️</div>
+                    <h3>Administration</h3>
+                    <p>Access Django administration and registered records.</p>
+                    <span>Open administration →</span>
+                </a>
+
+                <a href="{% url 'vendors:list' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">🏪</div>
+                    <h3>Vendors</h3>
+                    <p>View registered businesses and their marketplace listings.</p>
+                    <span>View vendors →</span>
+                </a>
+
+                <a href="{% url 'products:list' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">📦</div>
+                    <h3>Products</h3>
+                    <p>View products registered on the marketplace.</p>
+                    <span>View products →</span>
+                </a>
+
+                <a href="{% url 'deliveries:dashboard' %}" class="dashboard-card">
+                    <div class="dashboard-card-icon">🚚</div>
+                    <h3>Delivery Management</h3>
+                    <p>Monitor delivery operations and assignments.</p>
+                    <span>Manage deliveries →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN RECENT ORDERS -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Recent Orders</h3>
+                        <p>Latest orders recorded across the platform.</p>
+                    </div>
+                </div>
+
+                {% if recent_orders %}
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Order Reference</th>
+                                    <th>Customer</th>
+                                    <th>Vendor</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for order in recent_orders %}
+                                    <tr>
+                                        <td>{{ order.order_number|truncatechars:13 }}</td>
+                                        <td>{{ order.customer.username }}</td>
+                                        <td>{{ order.vendor.business_name }}</td>
+                                        <td>KSh {{ order.total_amount|floatformat:2 }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ order.status|lower }}">
+                                                {{ order.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="status-pill status-{{ order.payment_status|lower }}">
+                                                {{ order.get_payment_status_display }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="empty-state">
+                        <strong>No orders recorded</strong>
+                        Customer orders will appear here when they are placed.
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN RECENT VENDORS -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Recently Registered Vendors</h3>
+                        <p>Latest businesses registered on the platform.</p>
+                    </div>
+                </div>
+
+                {% if recent_vendors %}
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Business</th>
+                                    <th>Owner</th>
+                                    <th>Town</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Date Registered</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for vendor in recent_vendors %}
+                                    <tr>
+                                        <td>{{ vendor.business_name }}</td>
+                                        <td>{{ vendor.owner.username }}</td>
+                                        <td>{{ vendor.town }}</td>
+                                        <td>{{ vendor.phone_number }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ vendor.status|lower }}">
+                                                {{ vendor.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ vendor.created_at|date:"d M Y" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="empty-state">
+                        <strong>No vendors registered</strong>
+                        New vendor registrations will appear here.
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN RECENT DELIVERIES -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Recent Deliveries</h3>
+                        <p>Latest delivery activities across the platform.</p>
+                    </div>
+                </div>
+
+                {% if recent_deliveries %}
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Tracking Number</th>
+                                    <th>Customer</th>
+                                    <th>Rider</th>
+                                    <th>Destination</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for delivery in recent_deliveries %}
+                                    <tr>
+                                        <td>{{ delivery.tracking_number|truncatechars:13 }}</td>
+                                        <td>{{ delivery.recipient_name }}</td>
+                                        <td>
+                                            {% if delivery.rider %}
+                                                {{ delivery.rider.username }}
+                                            {% else %}
+                                                Not assigned
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ delivery.delivery_town }}</td>
+                                        <td>
+                                            <span class="status-pill status-{{ delivery.status|lower }}">
+                                                {{ delivery.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ delivery.created_at|date:"d M Y" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="empty-state">
+                        <strong>No deliveries recorded</strong>
+                        Delivery records will appear here when orders are prepared for delivery.
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- ================================= -->
+    <!-- ACCOUNT INFORMATION -->
+    <!-- ================================= -->
+
+    <section class="account-summary">
+
+        <div>
+            <h3>Account Information</h3>
+
+            <p>
+                <strong>Username:</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ request.user.email|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ request.user.phone_number|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Account Type:</strong>
+                {{ request.user.get_role_display }}
+            </p>
+        </div>
+
+        <a href="{% url 'accounts:profile' %}" class="btn btn-outline">
+            Manage Profile
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

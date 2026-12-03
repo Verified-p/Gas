@@ -1,0 +1,109 @@
+
+<footer class="site-footer">
+    <div class="footer-inner">
+
+        <div>
+            <h3>🔥 GASLINK KISII</h3>
+            <p>
+                Your trusted LPG marketplace. Connecting customers
+                with LPG vendors around Kisii.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Explore</h4>
+            <a href="/">Home</a>
+            <a href="{% url 'products:list' %}">Products</a>
+            <a href="{% url 'vendors:list' %}">Vendors</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Account</h4>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+                <a href="{% url 'accounts:profile' %}">My Profile</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Login</a>
+                <a href="{% url 'accounts:register' %}">Register</a>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; {% now "Y" %} GASLINK KISII. All rights reserved.</p>
+        <p>Reliable LPG access. Convenient delivery.</p>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        background: #103d2a;
+        color: #e6f1e9;
+        padding: 35px 5% 18px;
+        margin-top: auto;
+    }
+
+    .footer-inner {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 35px;
+        padding-bottom: 28px;
+    }
+
+    .footer-inner h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .footer-inner p {
+        color: #c1d7c9;
+        font-size: 13px;
+        max-width: 400px;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .footer-links h4 {
+        margin-bottom: 5px;
+    }
+
+    .footer-links a {
+        color: #c1d7c9;
+        font-size: 13px;
+    }
+
+    .footer-links a:hover {
+        color: white;
+    }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: auto;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        padding-top: 17px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: #c1d7c9;
+    }
+
+    @media (max-width: 600px) {
+        .footer-inner {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner > div:first-child {
+            grid-column: 1 / -1;
+        }
+    }
+</style>

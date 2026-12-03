@@ -1,0 +1,200 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Track Delivery | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tracking-page { max-width: 850px; margin: auto; padding-bottom: 45px; }
+    .tracking-header { text-align: center; margin-bottom: 28px; }
+    .tracking-header h1 { color: #087443; font-size: 29px; margin-bottom: 8px; }
+    .tracking-header p { color: #64748b; }
+    .tracking-card {
+        background: white; border: 1px solid #e7eee9; border-radius: 14px;
+        padding: 27px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    }
+    .tracking-number {
+        background: #f0fdf4; border: 1px dashed #86c9a2; border-radius: 9px;
+        padding: 15px; text-align: center; margin: 18px 0;
+    }
+    .tracking-number span { display: block; color: #64748b; font-size: 13px; margin-bottom: 7px; }
+    .tracking-number strong { color: #087443; overflow-wrap: anywhere; }
+    .current-status { text-align: center; padding: 12px 0 20px; }
+    .current-status h2 { color: #087443; font-size: 23px; margin-bottom: 8px; }
+    .current-status p { color: #64748b; font-size: 14px; }
+    .progress-list { list-style: none; padding: 0; margin: 22px 0 0; }
+    .progress-item {
+        position: relative; padding: 0 0 25px 36px; border-left: 2px solid #dbe7df;
+        margin-left: 10px;
+    }
+    .progress-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .progress-item::before {
+        content: ""; position: absolute; left: -8px; top: 0;
+        width: 14px; height: 14px; border-radius: 50%;
+        background: #d1d5db; border: 2px solid white;
+    }
+    .progress-item.completed::before { background: #087443; }
+    .progress-item h3 { color: #334155; font-size: 15px; margin-bottom: 5px; }
+    .progress-item p { color: #64748b; font-size: 13px; margin: 0; }
+    .tracking-info h2 { color: #087443; font-size: 19px; margin-bottom: 15px; }
+    .info-row {
+        display: flex; justify-content: space-between; gap: 15px;
+        padding: 12px 0; border-bottom: 1px solid #edf1ee; font-size: 14px;
+    }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row span { color: #64748b; }
+    .info-row strong { color: #334155; text-align: right; overflow-wrap: anywhere; }
+    .status {
+        display: inline-block; padding: 6px 12px; border-radius: 20px;
+        background: #edf2f7; color: #475569; font-size: 12px; font-weight: 700;
+    }
+    .status-delivered { background: #dcfce7; color: #166534; }
+    .status-failed, .status-cancelled { background: #fee2e2; color: #991b1b; }
+    .status-in-transit, .status-picked-up { background: #dbeafe; color: #1d4ed8; }
+    .status-assigned { background: #fef3c7; color: #92400e; }
+    .failure-message {
+        background: #fef2f2; border: 1px solid #fecaca; padding: 15px;
+        border-radius: 9px; color: #991b1b; font-size: 14px; line-height: 1.6;
+    }
+    @media(max-width: 600px) {
+        .tracking-card { padding: 19px; }
+        .tracking-header h1 { font-size: 24px; }
+        .info-row { flex-direction: column; gap: 5px; }
+        .info-row strong { text-align: left; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tracking-page">
+
+    <div class="tracking-header">
+        <h1>Track Your Delivery</h1>
+        <p>Follow your GASLINK KISII order from pickup to delivery.</p>
+    </div>
+
+    <div class="tracking-card">
+
+        <div class="current-status">
+            <h2>{{ delivery.get_status_display }}</h2>
+            <p>Your delivery's current status</p>
+            <span class="status status-{{ delivery.status|lower|cut:'_' }}">
+                {{ delivery.get_status_display }}
+            </span>
+        </div>
+
+        <div class="tracking-number">
+            <span>YOUR TRACKING NUMBER</span>
+            <strong>{{ delivery.tracking_number }}</strong>
+        </div>
+
+        <ul class="progress-list">
+
+            <li class="progress-item completed">
+                <h3>Delivery Record Created</h3>
+                <p>{{ delivery.created_at|date:"d M Y, H:i" }}</p>
+            </li>
+
+            <li class="progress-item {% if delivery.assigned_at %}completed{% endif %}">
+                <h3>Rider Assigned</h3>
+                <p>
+                    {% if delivery.assigned_at %}
+                        {{ delivery.assigned_at|date:"d M Y, H:i" }}
+                    {% else %}
+                        Waiting for rider assignment
+                    {% endif %}
+                </p>
+            </li>
+
+            <li class="progress-item {% if delivery.picked_up_at %}completed{% endif %}">
+                <h3>Order Picked Up</h3>
+                <p>
+                    {% if delivery.picked_up_at %}
+                        {{ delivery.picked_up_at|date:"d M Y, H:i" }}
+                    {% else %}
+                        Waiting for pickup
+                    {% endif %}
+                </p>
+            </li>
+
+            <li class="progress-item {% if delivery.status == 'IN_TRANSIT' or delivery.status == 'DELIVERED' %}completed{% endif %}">
+                <h3>In Transit</h3>
+                <p>
+                    {% if delivery.status == 'IN_TRANSIT' or delivery.status == 'DELIVERED' %}
+                        Your order has been dispatched for delivery.
+                    {% else %}
+                        Your order has not yet entered transit.
+                    {% endif %}
+                </p>
+            </li>
+
+            <li class="progress-item {% if delivery.delivered_at %}completed{% endif %}">
+                <h3>Delivered</h3>
+                <p>
+                    {% if delivery.delivered_at %}
+                        {{ delivery.delivered_at|date:"d M Y, H:i" }}
+                    {% else %}
+                        Awaiting successful delivery
+                    {% endif %}
+                </p>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="tracking-card tracking-info">
+        <h2>Delivery Information</h2>
+
+        <div class="info-row">
+            <span>Recipient</span>
+            <strong>{{ delivery.recipient_name }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Delivery Address</span>
+            <strong>{{ delivery.delivery_address }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Town</span>
+            <strong>{{ delivery.delivery_town }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Vendor</span>
+            <strong>{{ delivery.order.vendor.business_name }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Assigned Rider</span>
+            <strong>
+                {% if delivery.rider %}
+                    {{ delivery.rider.get_full_name|default:delivery.rider.username }}
+                {% else %}
+                    Awaiting assignment
+                {% endif %}
+            </strong>
+        </div>
+
+        {% if delivery.rider and delivery.rider.phone_number %}
+        <div class="info-row">
+            <span>Rider Contact</span>
+            <strong>{{ delivery.rider.phone_number }}</strong>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if delivery.status == 'FAILED' %}
+    <div class="failure-message">
+        <strong>Delivery unsuccessful.</strong><br>
+        {{ delivery.failure_reason|default:"Please contact GASLINK KISII support for assistance." }}
+    </div>
+    {% elif delivery.status == 'CANCELLED' %}
+    <div class="failure-message">
+        <strong>This delivery has been cancelled.</strong>
+        Please contact the vendor if you need further assistance.
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

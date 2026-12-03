@@ -1,0 +1,224 @@
+
+<aside class="dashboard-sidebar">
+
+    <div class="sidebar-heading">
+        <span>WORKSPACE</span>
+    </div>
+
+    <div class="sidebar-menu">
+
+        <a href="{% url 'accounts:dashboard' %}" class="sidebar-link">
+            <span>▦</span>
+            Dashboard
+        </a>
+
+        {% if user.role == 'CUSTOMER' %}
+
+            <div class="sidebar-section">SHOPPING</div>
+
+            <a href="{% url 'products:list' %}" class="sidebar-link">
+                <span>▣</span>
+                Browse Products
+            </a>
+
+            <a href="{% url 'vendors:list' %}" class="sidebar-link">
+                <span>🏪</span>
+                Find Vendors
+            </a>
+
+            <div class="sidebar-section">MY ACCOUNT</div>
+
+            <a href="{% url 'accounts:profile' %}" class="sidebar-link">
+                <span>♙</span>
+                My Profile
+            </a>
+
+        {% elif user.role == 'VENDOR' %}
+
+            <div class="sidebar-section">BUSINESS MANAGEMENT</div>
+
+            <a href="{% url 'vendors:dashboard' %}" class="sidebar-link">
+                <span>▦</span>
+                Vendor Dashboard
+            </a>
+
+            <a href="{% url 'products:list' %}" class="sidebar-link">
+                <span>▣</span>
+                My Products
+            </a>
+
+            <a href="{% url 'products:create' %}" class="sidebar-link">
+                <span>＋</span>
+                Add Product
+            </a>
+
+            <a href="{% url 'orders:vendor_order_list' %}" class="sidebar-link">
+                <span>▤</span>
+                Customer Orders
+            </a>
+
+            <a href="{% url 'vendors:profile' %}" class="sidebar-link">
+                <span>♙</span>
+                Business Profile
+            </a>
+
+        {% elif user.role == 'RIDER' %}
+
+            <div class="sidebar-section">DELIVERY MANAGEMENT</div>
+
+            <a href="{% url 'deliveries:assigned_deliveries' %}" class="sidebar-link">
+                <span>🚚</span>
+                Assigned Deliveries
+            </a>
+
+            <a href="{% url 'accounts:profile' %}" class="sidebar-link">
+                <span>♙</span>
+                My Profile
+            </a>
+
+        {% elif user.role == 'ADMIN' %}
+
+            <div class="sidebar-section">PLATFORM MANAGEMENT</div>
+
+            <a href="{% url 'vendors:list' %}" class="sidebar-link">
+                <span>🏪</span>
+                Vendors
+            </a>
+
+            <a href="{% url 'products:list' %}" class="sidebar-link">
+                <span>▣</span>
+                Products
+            </a>
+
+            <a href="{% url 'deliveries:dashboard' %}" class="sidebar-link">
+                <span>🚚</span>
+                Deliveries
+            </a>
+
+            <a href="/admin/" class="sidebar-link">
+                <span>⚙</span>
+                Administration
+            </a>
+
+        {% endif %}
+
+        <div class="sidebar-section">ACCOUNT</div>
+
+        <a href="{% url 'accounts:profile' %}" class="sidebar-link">
+            <span>♙</span>
+            Profile Settings
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <span class="sidebar-status"></span>
+        GASLINK KISII
+        <small>Marketplace Platform</small>
+    </div>
+
+</aside>
+
+<style>
+    .dashboard-sidebar {
+        width: 245px;
+        min-width: 245px;
+        background: #103d2a;
+        color: white;
+        padding: 25px 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-heading {
+        padding: 0 12px 20px;
+        color: #9fcbb0;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sidebar-section {
+        color: #9fcbb0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 20px 12px 7px;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border-radius: 7px;
+        color: #e1eee5;
+        font-size: 13px;
+        transition: 0.2s ease;
+    }
+
+    .sidebar-link span {
+        width: 19px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .sidebar-link:hover {
+        background: rgba(255,255,255,0.12);
+        color: #ffffff;
+    }
+
+    .sidebar-bottom {
+        border-top: 1px solid rgba(255,255,255,0.15);
+        margin-top: auto;
+        padding: 22px 10px 0;
+        font-size: 12px;
+        color: #ffffff;
+    }
+
+    .sidebar-bottom small {
+        display: block;
+        color: #a9c9b5;
+        margin-top: 4px;
+    }
+
+    .sidebar-status {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #65d68d;
+        border-radius: 50%;
+        margin-right: 5px;
+    }
+
+    @media (max-width: 800px) {
+        .dashboard-sidebar {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+        }
+
+        .sidebar-heading,
+        .sidebar-bottom,
+        .sidebar-section {
+            display: none;
+        }
+
+        .sidebar-menu {
+            flex-direction: row;
+            overflow-x: auto;
+            gap: 7px;
+        }
+
+        .sidebar-link {
+            white-space: nowrap;
+            padding: 10px;
+        }
+    }
+</style>

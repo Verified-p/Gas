@@ -14,18 +14,27 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from . import views
+
 urlpatterns = [
+    # Public homepage
+    path('', views.home, name='home'),
+
+    # Admin
     path('admin/', admin.site.urls),
 
+    # Applications
     path('accounts/', include('accounts.urls')),
     path('vendors/', include('vendors.urls')),
     path('products/', include('products.urls')),
     path('orders/', include('orders.urls')),
+    path('deliveries/', include('deliveries.urls')),
 ]
 
 if settings.DEBUG:
@@ -33,3 +42,4 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT
     )
+
