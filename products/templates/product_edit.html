@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Product | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-wrapper {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .edit-heading {
+        margin-bottom: 25px;
+    }
+
+    .edit-heading h1 {
+        color: #087443;
+    }
+
+    .edit-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .current-image {
+        margin-bottom: 20px;
+    }
+
+    .current-image img {
+        width: 180px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .edit-card label {
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="edit-wrapper">
+
+    <div class="edit-heading">
+        <h1>Edit Product</h1>
+        <p>Update information for {{ product.name }}.</p>
+    </div>
+
+    <div class="edit-card">
+
+        {% if product.image %}
+            <div class="current-image">
+                <p><strong>Current Product Image</strong></p>
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Changes</button>
+
+            <a href="{% url 'products:detail' product.pk %}" class="btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

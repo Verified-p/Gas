@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Product | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-form-wrapper {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .form-heading {
+        margin-bottom: 25px;
+    }
+
+    .form-heading h1 {
+        color: #087443;
+    }
+
+    .product-form-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .product-form-card label {
+        font-weight: 600;
+    }
+
+    .product-form-card button {
+        margin-top: 15px;
+        min-width: 150px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="product-form-wrapper">
+
+    <div class="form-heading">
+        <h1>Add New Product</h1>
+        <p>List your LPG products for customers to discover.</p>
+    </div>
+
+    <div class="product-form-card">
+
+        <h2>Product Information</h2>
+
+        <br>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Add Product</button>
+
+            <a href="{% url 'products:list' %}" class="btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

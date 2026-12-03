@@ -1,0 +1,150 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Vendor Profile | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vendor-card {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .vendor-header {
+        background: #087443;
+        color: white;
+        padding: 30px;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .vendor-details {
+        padding: 30px;
+        background: white;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .detail {
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .detail strong {
+        display: inline-block;
+        width: 200px;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .approved {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    @media(max-width: 600px) {
+        .detail strong {
+            display: block;
+            width: auto;
+            margin-bottom: 4px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="vendor-card">
+
+    <div class="vendor-header">
+        <h1>{{ vendor.business_name }}</h1>
+        <p>GASLINK KISII Vendor Profile</p>
+    </div>
+
+    <div class="vendor-details">
+
+        <h2>Business Information</h2>
+
+        <div class="detail">
+            <strong>Business Name:</strong>
+            {{ vendor.business_name }}
+        </div>
+
+        <div class="detail">
+            <strong>Owner:</strong>
+            {{ vendor.owner.get_full_name|default:vendor.owner.username }}
+        </div>
+
+        <div class="detail">
+            <strong>Registration Number:</strong>
+            {{ vendor.business_registration_number|default:"Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Phone Number:</strong>
+            {{ vendor.phone_number }}
+        </div>
+
+        <div class="detail">
+            <strong>Email:</strong>
+            {{ vendor.email }}
+        </div>
+
+        <div class="detail">
+            <strong>Address:</strong>
+            {{ vendor.address }}
+        </div>
+
+        <div class="detail">
+            <strong>Town:</strong>
+            {{ vendor.town }}
+        </div>
+
+        <div class="detail">
+            <strong>Description:</strong>
+            {{ vendor.description|default:"No description provided." }}
+        </div>
+
+        <div class="detail">
+            <strong>Application Status:</strong>
+
+            {% if vendor.status == 'PENDING' %}
+                <span class="status pending">Pending Approval</span>
+            {% elif vendor.status == 'APPROVED' %}
+                <span class="status approved">Approved</span>
+            {% else %}
+                <span class="status rejected">Rejected</span>
+            {% endif %}
+        </div>
+
+        <br>
+
+        {% if vendor.status == 'APPROVED' %}
+            <a href="{% url 'vendors:dashboard' %}" class="btn">
+                Open Vendor Dashboard
+            </a>
+        {% elif vendor.status == 'PENDING' %}
+            <p>Your application is being reviewed. Please check again later.</p>
+        {% else %}
+            <p>Your application was not approved. Please contact the administrator for clarification.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

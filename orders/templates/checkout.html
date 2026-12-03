@@ -1,0 +1,266 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Checkout | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .checkout-page {
+        max-width: 1100px;
+        margin: auto;
+        padding-bottom: 40px;
+    }
+
+    .checkout-heading {
+        margin-bottom: 25px;
+    }
+
+    .checkout-heading h1 {
+        color: #087443;
+        margin-bottom: 7px;
+    }
+
+    .checkout-heading p {
+        color: #718096;
+    }
+
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .checkout-card, .checkout-summary {
+        background: white;
+        padding: 25px;
+        border-radius: 13px;
+        border: 1px solid #edf0ed;
+        box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    }
+
+    .checkout-card h2, .checkout-summary h2 {
+        color: #087443;
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-field {
+        margin-bottom: 18px;
+    }
+
+    .form-field label {
+        display: block;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 7px;
+        font-size: 14px;
+    }
+
+    .form-field input, .form-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        border: 1px solid #dce4de;
+        border-radius: 8px;
+        outline: none;
+        font: inherit;
+    }
+
+    .form-field input:focus, .form-field textarea:focus {
+        border-color: #087443;
+        box-shadow: 0 0 0 3px rgba(8,116,67,.08);
+    }
+
+    .field-error {
+        color: #c62828;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .order-vendor {
+        background: #f7faf8;
+        border-radius: 9px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .order-vendor h3 {
+        color: #087443;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .order-product {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e8eee9;
+        font-size: 13px;
+    }
+
+    .order-product:last-child {
+        border-bottom: 0;
+    }
+
+    .order-product span:last-child {
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 14px 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .summary-total {
+        border-top: 1px solid #eee;
+        padding-top: 16px;
+        color: #087443;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        border: 0;
+        background: #087443;
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        margin-top: 17px;
+    }
+
+    .place-order-btn:hover {
+        background: #055c35;
+    }
+
+    .secure-note {
+        font-size: 12px;
+        color: #718096;
+        line-height: 1.6;
+        margin-top: 13px;
+    }
+
+    @media(max-width: 800px) {
+        .checkout-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+
+    <div class="checkout-heading">
+        <h1>Checkout</h1>
+        <p>Confirm your products and provide your delivery information.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="checkout-layout">
+
+            <div class="checkout-card">
+
+                <h2>Delivery Information</h2>
+
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <h2 style="margin-top:30px;">Your Orders</h2>
+
+                <p style="font-size:13px;color:#718096;margin-bottom:15px;">
+                    Your products will be divided into {{ order_count }} separate vendor order(s).
+                </p>
+
+                {% for vendor, items in vendor_groups.items %}
+
+                    <div class="order-vendor">
+                        <h3>{{ vendor.business_name }}</h3>
+
+                        {% for item in items %}
+                            <div class="order-product">
+                                <span>
+                                    {{ item.product.name }} × {{ item.quantity }}
+                                </span>
+
+                                <span>
+                                    KSh {{ item.line_total|floatformat:2 }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="checkout-summary">
+
+                <h2>Checkout Summary</h2>
+
+                <div class="summary-row">
+                    <span>Number of vendors</span>
+                    <strong>{{ vendor_count }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Number of products</span>
+                    <strong>{{ cart_items|length }}</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Subtotal</span>
+                    <span>KSh {{ subtotal|floatformat:2 }}</span>
+                </div>
+
+                <p class="secure-note">
+                    Delivery charges are currently set to KSh 0.00.
+                    Payment processing will be handled separately through the Payments app.
+                </p>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                </button>
+
+                <a href="{% url 'orders:cart' %}"
+                   style="display:block;text-align:center;color:#087443;text-decoration:none;margin-top:15px;font-size:14px;">
+                    ← Return to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

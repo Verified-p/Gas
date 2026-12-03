@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Customer Orders | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .orders-heading {
+        margin-bottom: 25px;
+    }
+
+    .orders-heading h1 {
+        color: #087443;
+    }
+
+    .orders-card {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .orders-card h2 {
+        margin-bottom: 10px;
+    }
+
+    .orders-card p {
+        color: #777;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="orders-heading">
+    <h1>Customer Orders</h1>
+    <p>Manage orders placed with {{ vendor.business_name }}.</p>
+</div>
+
+<div class="orders-card">
+
+    {% if orders %}
+
+        {% for order in orders %}
+            <div>
+                {{ order }}
+            </div>
+        {% endfor %}
+
+    {% else %}
+
+        <h2>No Orders Yet</h2>
+
+        <p>
+            Customer orders will appear here when the GASLINK
+            ordering system is connected.
+        </p>
+
+    {% endif %}
+
+</div>
+
+<br>
+
+<a href="{% url 'vendors:dashboard' %}" class="btn">
+    Back to Dashboard
+</a>
+
+{% endblock %}

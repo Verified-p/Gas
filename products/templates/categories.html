@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Product Categories | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .category-heading {
+        margin-bottom: 25px;
+    }
+
+    .category-heading h1 {
+        color: #087443;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .category-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        text-decoration: none;
+        color: #263238;
+        transition: 0.2s;
+    }
+
+    .category-card:hover {
+        border-color: #087443;
+        transform: translateY(-3px);
+    }
+
+    .category-card h2 {
+        color: #087443;
+        margin-bottom: 10px;
+        font-size: 19px;
+    }
+
+    .category-card p {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        background: white;
+        padding: 35px;
+        text-align: center;
+        border-radius: 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="category-heading">
+    <h1>Product Categories</h1>
+    <p>Explore the different types of LPG products available on GASLINK KISII.</p>
+</div>
+
+{% if categories %}
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+            <a
+                href="{% url 'products:list' %}?category={{ category.id }}"
+                class="category-card"
+            >
+
+                <h2>{{ category.name }}</h2>
+
+                <p>
+                    {{ category.description|default:"Explore products in this category." }}
+                </p>
+
+                <br>
+
+                <strong>Browse Products →</strong>
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="empty-state">
+        <h2>No Categories Available</h2>
+        <p>Product categories will appear here once added by the administrator.</p>
+    </div>
+
+{% endif %}
+
+{% endblock %}

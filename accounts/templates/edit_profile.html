@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | GASLINK KISII{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 550px; margin: auto;">
+
+    <h2>Edit My Profile</h2>
+
+    <p>Update your personal information below.</p>
+
+    <br>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+
+        <a href="{% url 'accounts:profile' %}" class="btn">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

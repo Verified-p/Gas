@@ -1,0 +1,85 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register Your Business | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-wrapper {
+        max-width: 750px;
+        margin: 20px auto;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        color: #087443;
+        margin-bottom: 8px;
+    }
+
+    .form-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .form-section label {
+        font-weight: 600;
+    }
+
+    .form-section button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .form-note {
+        background: #fff8e1;
+        border-left: 4px solid #e5a000;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="register-wrapper">
+
+    <div class="page-heading">
+        <h1>Register Your LPG Business</h1>
+        <p>Join GASLINK KISII and connect your business with customers.</p>
+    </div>
+
+    <div class="form-note">
+        <strong>Important:</strong>
+        Your application will be reviewed by the administrator.
+        You will receive vendor access after approval.
+    </div>
+
+    <div class="form-section">
+
+        <h2>Business Information</h2>
+
+        <p>Provide accurate information about your LPG business.</p>
+
+        <br>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Submit Vendor Application
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

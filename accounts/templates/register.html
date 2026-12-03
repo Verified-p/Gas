@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | GASLINK KISII{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 550px; margin: auto;">
+
+    <h2>Create Your Account</h2>
+    <p>Join GASLINK KISII and access convenient LPG services.</p>
+
+    <br>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <br>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'accounts:login' %}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

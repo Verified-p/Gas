@@ -1,0 +1,167 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Orders Submitted | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .success-page {
+        max-width: 850px;
+        margin: 35px auto;
+        padding-bottom: 40px;
+    }
+
+    .success-header {
+        background: #e8f5ee;
+        border: 1px solid #cce8d7;
+        padding: 30px 20px;
+        border-radius: 14px;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .success-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #087443;
+        color: white;
+        border-radius: 50%;
+        font-size: 32px;
+    }
+
+    .success-header h1 {
+        color: #087443;
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .success-header p {
+        color: #547263;
+        line-height: 1.7;
+    }
+
+    .success-order {
+        background: white;
+        border: 1px solid #edf0ed;
+        padding: 21px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    .success-order h3 {
+        color: #087443;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .success-order p {
+        color: #718096;
+        font-size: 14px;
+        margin: 7px 0;
+    }
+
+    .success-total {
+        color: #087443 !important;
+        font-weight: 800;
+        font-size: 17px !important;
+    }
+
+    .success-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .success-btn {
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .primary-btn {
+        background: #087443;
+        color: white;
+    }
+
+    .secondary-btn {
+        background: #e8f5ee;
+        color: #087443;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="success-page">
+
+    <div class="success-header">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Your Orders Have Been Submitted!</h1>
+
+        <p>
+            Thank you for shopping with GASLINK KISII.
+            Your checkout has been divided into separate orders
+            for the respective LPG vendors.
+        </p>
+
+    </div>
+
+    <h2 style="color:#263238;margin-bottom:17px;">
+        Order Confirmations
+    </h2>
+
+    {% for order in orders %}
+
+        <div class="success-order">
+
+            <h3>Order #{{ order.order_number }}</h3>
+
+            <p>
+                <strong>Vendor:</strong>
+                {{ order.vendor.business_name }}
+            </p>
+
+            <p>
+                <strong>Products:</strong>
+                {{ order.items.count }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ order.get_status_display }}
+            </p>
+
+            <p class="success-total">
+                Total: KSh {{ order.total_amount|floatformat:2 }}
+            </p>
+
+            <a href="{% url 'orders:order_detail' order.pk %}"
+               style="color:#087443;text-decoration:none;font-size:13px;font-weight:700;">
+                View Order Details →
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+    <div class="success-actions">
+        <a href="{% url 'orders:order_list' %}" class="success-btn primary-btn">
+            View My Orders
+        </a>
+
+        <a href="{% url 'products:list' %}" class="success-btn secondary-btn">
+            Continue Shopping
+        </a>
+    </div>
+
+</div>
+{% endblock %}

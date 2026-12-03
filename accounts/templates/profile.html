@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | GASLINK KISII{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>My Profile</h2>
+
+    <p>Manage your GASLINK KISII account information.</p>
+
+    <br>
+
+    <p><strong>Username:</strong> {{ user.username }}</p>
+
+    <p><strong>Full Name:</strong> {{ user.get_full_name|default:"Not provided" }}</p>
+
+    <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+
+    <p><strong>Phone Number:</strong> {{ user.phone_number|default:"Not provided" }}</p>
+
+    <p><strong>Account Type:</strong> {{ user.get_role_display }}</p>
+
+    <p><strong>Address:</strong> {{ user.address|default:"Not provided" }}</p>
+
+    <p><strong>City:</strong> {{ user.city|default:"Not provided" }}</p>
+
+    <br>
+
+    <a href="{% url 'accounts:edit_profile' %}" class="btn">
+        Edit Profile
+    </a>
+
+</div>
+
+{% endblock %}

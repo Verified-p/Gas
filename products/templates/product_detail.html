@@ -1,0 +1,503 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-detail-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding-bottom: 40px;
+    }
+
+    /* Back Navigation */
+    .back-link {
+        display: inline-block;
+        color: #087443;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 22px;
+        transition: 0.2s;
+    }
+
+    .back-link:hover {
+        color: #055c35;
+        transform: translateX(-3px);
+    }
+
+    /* Main Layout */
+    .detail-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 38px;
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid #edf0ed;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.045);
+    }
+
+    /* Product Image */
+    .detail-image {
+        min-height: 390px;
+        background: linear-gradient(145deg, #f1f8f3, #e7f2ea);
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    .detail-image img {
+        width: 100%;
+        height: 100%;
+        max-height: 450px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .detail-image img:hover {
+        transform: scale(1.04);
+    }
+
+    .image-placeholder {
+        text-align: center;
+        color: #087443;
+    }
+
+    .image-placeholder h2 {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .image-placeholder p {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    /* Product Information */
+    .detail-info {
+        padding: 5px 0;
+    }
+
+    .product-type {
+        display: inline-block;
+        background: #e8f5ee;
+        color: #087443;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .detail-info h1 {
+        color: #263238;
+        font-size: 29px;
+        line-height: 1.3;
+        margin: 16px 0 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-price {
+        font-size: 32px;
+        font-weight: 800;
+        color: #087443;
+        margin: 18px 0 23px;
+    }
+
+    .price-label {
+        display: block;
+        color: #82908a;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 3px;
+    }
+
+    /* Product Specifications */
+    .specifications {
+        border-top: 1px solid #edf0ed;
+        margin-top: 20px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 0;
+        border-bottom: 1px solid #edf0ed;
+        font-size: 14px;
+    }
+
+    .detail-row strong {
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .detail-row span {
+        color: #263238;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .available {
+        color: #087443 !important;
+        background: #e8f5ee;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .unavailable {
+        color: #c62828 !important;
+        background: #ffebee;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    /* Description */
+    .description-section {
+        margin-top: 25px;
+    }
+
+    .description-section h3 {
+        color: #263238;
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .description-section p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* Vendor Information */
+    .vendor-box {
+        background: #f5faf6;
+        border: 1px solid #e0eee4;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+
+    .vendor-box h3 {
+        color: #087443;
+        font-size: 17px;
+        margin-bottom: 14px;
+    }
+
+    .vendor-name {
+        color: #263238;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .vendor-detail {
+        color: #64748b;
+        font-size: 14px;
+        margin: 7px 0;
+    }
+
+    /* Shopping Cart Actions */
+    .detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+        align-items: center;
+    }
+
+    .add-cart-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .quantity-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-wrapper label {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .quantity-input {
+        width: 75px;
+        padding: 12px;
+        border: 1px solid #dce4de;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .quantity-input:focus {
+        border-color: #087443;
+        box-shadow: 0 0 0 3px rgba(8,116,67,.08);
+    }
+
+    .add-cart-btn {
+        background: #087443;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .add-cart-btn:hover {
+        background: #055c35;
+        transform: translateY(-2px);
+    }
+
+    .edit-product-btn {
+        display: inline-block;
+        background: #087443;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .edit-product-btn:hover {
+        background: #055c35;
+        transform: translateY(-2px);
+    }
+
+    .cart-note {
+        width: 100%;
+        color: #82908a;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    /* Responsive Design */
+    @media(max-width: 800px) {
+        .detail-wrapper {
+            grid-template-columns: 1fr;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .detail-image {
+            min-height: 300px;
+        }
+
+        .detail-info h1 {
+            font-size: 25px;
+        }
+    }
+
+    @media(max-width: 480px) {
+        .detail-wrapper {
+            padding: 15px;
+        }
+
+        .detail-image {
+            min-height: 240px;
+        }
+
+        .detail-price {
+            font-size: 28px;
+        }
+
+        .detail-row {
+            font-size: 13px;
+        }
+
+        .add-cart-form {
+            align-items: stretch;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="product-detail-page">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'products:list' %}" class="back-link">
+        ← Back to Marketplace
+    </a>
+
+    <div class="detail-wrapper">
+
+        <!-- Product Image -->
+        <div class="detail-image">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="image-placeholder">
+                    <h2>GASLINK KISII</h2>
+                    <p>No product image available</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Product Information -->
+        <div class="detail-info">
+
+            <span class="product-type">
+                {{ product.get_product_type_display }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="detail-price">
+                <span class="price-label">Selling Price</span>
+                KSh {{ product.price|floatformat:2 }}
+            </div>
+
+            <!-- Product Specifications -->
+            <div class="specifications">
+
+                <div class="detail-row">
+                    <strong>Category</strong>
+                    <span>{{ product.category.name }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Brand</strong>
+                    <span>{{ product.brand|default:"Not specified" }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Cylinder Size</strong>
+                    <span>
+                        {% if product.cylinder_size %}
+                            {{ product.cylinder_size }} kg
+                        {% else %}
+                            Not applicable
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Available Stock</strong>
+                    <span>{{ product.stock_quantity }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Availability</strong>
+
+                    {% if product.in_stock %}
+                        <span class="available">In Stock</span>
+                    {% else %}
+                        <span class="unavailable">Currently Unavailable</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <!-- Product Description -->
+            <div class="description-section">
+                <h3>Product Description</h3>
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+
+            <!-- Vendor Information -->
+            <div class="vendor-box">
+
+                <h3>Sold By</h3>
+
+                <p class="vendor-name">
+                    {{ product.vendor.business_name }}
+                </p>
+
+                <p class="vendor-detail">
+                    <strong>Location:</strong>
+                    {{ product.vendor.town }}
+                </p>
+
+                <p class="vendor-detail">
+                    <strong>Contact:</strong>
+                    {{ product.vendor.phone_number }}
+                </p>
+
+            </div>
+
+            <!-- Product Actions -->
+            <div class="detail-actions">
+
+                {% if user.is_authenticated and user.id == product.vendor.owner_id %}
+
+                    <a href="{% url 'products:edit' product.pk %}"
+                       class="edit-product-btn">
+                        Edit Product
+                    </a>
+
+                {% elif product.in_stock %}
+
+                    <form method="POST"
+                          action="{% url 'orders:add_to_cart' product.pk %}"
+                          class="add-cart-form">
+
+                        {% csrf_token %}
+
+                        <div class="quantity-wrapper">
+                            <label for="product-quantity">Quantity:</label>
+
+                            <input
+                                type="number"
+                                id="product-quantity"
+                                name="quantity"
+                                class="quantity-input"
+                                value="1"
+                                min="1"
+                                max="{{ product.stock_quantity }}"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="add-cart-btn">
+                            Add to Shopping Cart
+                        </button>
+
+                        <p class="cart-note">
+                            Maximum available quantity: {{ product.stock_quantity }}
+                        </p>
+
+                    </form>
+
+                {% else %}
+
+                    <span class="unavailable">
+                        This product is currently unavailable.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

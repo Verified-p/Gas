@@ -1,0 +1,253 @@
+
+{% extends 'base.html' %}
+
+{% block title %}LPG Marketplace | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .market-heading {
+        margin-bottom: 25px;
+    }
+
+    .market-heading h1 {
+        color: #087443;
+        font-size: 30px;
+    }
+
+    .filter-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+
+    .filter-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .filter-grid input,
+    .filter-grid select {
+        margin-bottom: 0;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+        transition: 0.2s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.09);
+    }
+
+    .product-image {
+        height: 190px;
+        background: #eef5f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .image-placeholder {
+        color: #087443;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .product-info {
+        padding: 18px;
+    }
+
+    .product-info h3 {
+        margin-bottom: 8px;
+        color: #263238;
+    }
+
+    .product-info p {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    .product-price {
+        color: #087443;
+        font-size: 21px;
+        font-weight: bold;
+        margin: 12px 0;
+    }
+
+    .product-type {
+        display: inline-block;
+        background: #e3f5e9;
+        color: #087443;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .empty-state {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    @media(max-width: 750px) {
+        .filter-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="market-heading">
+    <h1>GASLINK Marketplace</h1>
+    <p>Find LPG refills, cylinders and accessories from approved vendors.</p>
+</div>
+
+<div class="filter-card">
+
+    <form method="GET">
+
+        <div class="filter-grid">
+
+            <div>
+                <label>Search Products</label>
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search gas, cylinders, brands..."
+                >
+            </div>
+
+            <div>
+                <label>Category</label>
+
+                <select name="category">
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+                        <option
+                            value="{{ category.id }}"
+                            {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+                        >
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Product Type</label>
+
+                <select name="type">
+                    <option value="">All Types</option>
+
+                    {% for value, label in product_types %}
+                        <option
+                            value="{{ value }}"
+                            {% if selected_type == value %}selected{% endif %}
+                        >
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit">Search</button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% if products %}
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="image-placeholder">
+                            GASLINK KISII
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-type">
+                        {{ product.get_product_type_display }}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    {% if product.brand %}
+                        <p>Brand: {{ product.brand }}</p>
+                    {% endif %}
+
+                    {% if product.cylinder_size %}
+                        <p>Size: {{ product.cylinder_size }} kg</p>
+                    {% endif %}
+
+                    <p>Vendor: {{ product.vendor.business_name }}</p>
+
+                    <div class="product-price">
+                        KSh {{ product.price|floatformat:2 }}
+                    </div>
+
+                    <a href="{% url 'products:detail' product.pk %}" class="btn">
+                        View Product
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="empty-state">
+        <h2>No Products Found</h2>
+        <p>Try another search term or category.</p>
+    </div>
+
+{% endif %}
+
+{% endblock %}

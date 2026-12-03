@@ -1,0 +1,251 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+{% if vendor_view %}Customer Orders{% else %}My Orders{% endif %} | GASLINK KISII
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .orders-container {
+        max-width: 1100px;
+        margin: auto;
+        padding-bottom: 40px;
+    }
+
+    .orders-heading {
+        margin-bottom: 25px;
+    }
+
+    .orders-heading h1 {
+        color: #087443;
+        margin-bottom: 7px;
+    }
+
+    .orders-heading p {
+        color: #718096;
+    }
+
+    .order-card {
+        background: white;
+        border: 1px solid #edf0ed;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.035);
+    }
+
+    .order-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+
+    .order-number {
+        color: #087443;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .order-date {
+        color: #82908a;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .order-status {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #fff5df;
+        color: #956000;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-confirmed, .status-completed {
+        background: #e8f5ee;
+        color: #087443;
+    }
+
+    .status-cancelled {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .order-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        padding: 15px 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+    .order-meta small {
+        display: block;
+        color: #82908a;
+        margin-bottom: 5px;
+    }
+
+    .order-meta strong {
+        color: #263238;
+        font-size: 14px;
+    }
+
+    .order-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 17px;
+    }
+
+    .order-total {
+        color: #087443;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .view-order-btn {
+        display: inline-block;
+        background: #087443;
+        color: white;
+        padding: 10px 17px;
+        text-decoration: none;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .empty-orders {
+        text-align: center;
+        background: white;
+        border-radius: 12px;
+        padding: 55px 20px;
+    }
+
+    .empty-orders h2 {
+        color: #087443;
+        margin-bottom: 10px;
+    }
+
+    .empty-orders p {
+        color: #718096;
+        margin-bottom: 20px;
+    }
+
+    @media(max-width: 500px) {
+        .order-card {
+            padding: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+
+    <div class="orders-heading">
+        {% if vendor_view %}
+            <h1>Customer Orders</h1>
+            <p>View orders placed for your LPG business.</p>
+        {% else %}
+            <h1>My Orders</h1>
+            <p>View and track your GASLINK KISII purchases.</p>
+        {% endif %}
+    </div>
+
+    {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-top">
+                <div>
+                    <div class="order-number">
+                        Order #{{ order.order_number }}
+                    </div>
+
+                    <div class="order-date">
+                        Placed {{ order.created_at|date:"d M Y, H:i" }}
+                    </div>
+                </div>
+
+                <span class="order-status status-{{ order.status|lower }}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+
+            <div class="order-meta">
+
+                {% if vendor_view %}
+                    <div>
+                        <small>Customer</small>
+                        <strong>{{ order.recipient_name }}</strong>
+                    </div>
+                {% else %}
+                    <div>
+                        <small>Vendor</small>
+                        <strong>{{ order.vendor.business_name }}</strong>
+                    </div>
+                {% endif %}
+
+                <div>
+                    <small>Products</small>
+                    <strong>{{ order.items.count }}</strong>
+                </div>
+
+                <div>
+                    <small>Payment</small>
+                    <strong>{{ order.get_payment_status_display }}</strong>
+                </div>
+
+                <div>
+                    <small>Delivery Town</small>
+                    <strong>{{ order.delivery_town }}</strong>
+                </div>
+
+            </div>
+
+            <div class="order-footer">
+                <div class="order-total">
+                    KSh {{ order.total_amount|floatformat:2 }}
+                </div>
+
+                {% if vendor_view %}
+                    <a href="{% url 'orders:vendor_order_detail' order.pk %}"
+                       class="view-order-btn">
+                        View Order →
+                    </a>
+                {% else %}
+                    <a href="{% url 'orders:order_detail' order.pk %}"
+                       class="view-order-btn">
+                        View Order →
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-orders">
+            <h2>No Orders Found</h2>
+
+            {% if vendor_view %}
+                <p>Your business has not received any orders yet.</p>
+            {% else %}
+                <p>You have not placed any orders yet.</p>
+                <a href="{% url 'products:list' %}" class="view-order-btn">
+                    Explore Marketplace
+                </a>
+            {% endif %}
+        </div>
+
+    {% endfor %}
+
+</div>
+{% endblock %}
