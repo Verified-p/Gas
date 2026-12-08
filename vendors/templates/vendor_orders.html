@@ -5,66 +5,497 @@
 
 {% block extra_css %}
 <style>
+    .orders-page {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 15px 0 40px;
+    }
+
     .orders-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
         margin-bottom: 25px;
     }
 
     .orders-heading h1 {
         color: #087443;
+        font-size: 29px;
+        font-weight: 800;
+        margin-bottom: 7px;
     }
 
-    .orders-card {
-        background: white;
-        padding: 35px;
+    .orders-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .back-button {
+        display: inline-block;
+        background: #eaf6ef;
+        color: #087443;
+        text-decoration: none;
+        padding: 11px 17px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .back-button:hover {
+        background: #d7efdf;
+        color: #065c35;
+    }
+
+    .orders-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 17px;
+        margin-bottom: 25px;
+    }
+
+    .summary-card {
+        background: #fff;
+        padding: 20px;
+        border: 1px solid #e8eee9;
         border-radius: 12px;
-        text-align: center;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
     }
 
-    .orders-card h2 {
+    .summary-card span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .summary-card h2 {
+        color: #087443;
+        font-size: 25px;
+        margin: 0;
+        font-weight: 800;
+    }
+
+    .orders-section {
+        background: #fff;
+        border: 1px solid #e8eee9;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .orders-section-header {
+        padding: 21px 23px;
+        border-bottom: 1px solid #edf1ee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .orders-section-header h2 {
+        color: #1e293b;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .orders-count {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .orders-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+    }
+
+    .orders-table th {
+        background: #f8faf9;
+        color: #475569;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 15px 17px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .orders-table td {
+        padding: 16px 17px;
+        border-top: 1px solid #edf1ee;
+        color: #475569;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #fbfdfb;
+    }
+
+    .order-number {
+        color: #087443;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .order-customer {
+        color: #1e293b;
+        font-weight: 700;
+    }
+
+    .order-subtext {
+        display: block;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .order-total {
+        color: #087443;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff7df;
+        color: #946200;
+    }
+
+    .status-confirmed {
+        background: #e8f1ff;
+        color: #2459a6;
+    }
+
+    .status-processing {
+        background: #f0eaff;
+        color: #6941a5;
+    }
+
+    .status-ready {
+        background: #e0f2fe;
+        color: #075985;
+    }
+
+    .status-completed {
+        background: #e6f7ed;
+        color: #087443;
+    }
+
+    .status-cancelled,
+    .status-failed {
+        background: #feecec;
+        color: #b42318;
+    }
+
+    .status-default {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .payment-paid,
+    .payment-success {
+        background: #e6f7ed;
+        color: #087443;
+    }
+
+    .payment-unpaid,
+    .payment-pending {
+        background: #fff7df;
+        color: #946200;
+    }
+
+    .payment-failed,
+    .payment-refunded {
+        background: #feecec;
+        color: #b42318;
+    }
+
+    .payment-default {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .view-order {
+        display: inline-block;
+        background: #087443;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .view-order:hover {
+        background: #065c35;
+        color: white;
+    }
+
+    .empty-state {
+        padding: 55px 25px;
+        text-align: center;
+    }
+
+    .empty-state h2 {
+        color: #087443;
+        font-size: 22px;
         margin-bottom: 10px;
     }
 
-    .orders-card p {
-        color: #777;
+    .empty-state p {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 650px) {
+        .orders-heading h1 {
+            font-size: 24px;
+        }
+
+        .orders-heading {
+            align-items: flex-start;
+        }
+
+        .summary-card {
+            padding: 16px;
+        }
     }
 </style>
 {% endblock %}
 
+
 {% block content %}
 
-<div class="orders-heading">
-    <h1>Customer Orders</h1>
-    <p>Manage orders placed with {{ vendor.business_name }}.</p>
-</div>
+<div class="orders-page">
 
-<div class="orders-card">
+    <!-- Page heading -->
+    <div class="orders-heading">
 
-    {% if orders %}
+        <div>
+            <h1>Customer Orders</h1>
 
-        {% for order in orders %}
-            <div>
-                {{ order }}
+            <p>
+                Manage and monitor orders placed with
+                <strong>{{ vendor.business_name }}</strong>.
+            </p>
+        </div>
+
+        <a href="{% url 'vendors:dashboard' %}" class="back-button">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- Order statistics -->
+    <div class="orders-summary">
+
+        <div class="summary-card">
+            <span>Total Orders</span>
+            <h2>{{ order_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Orders</span>
+            <h2>{{ pending_orders_count|default:"0" }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Completed Orders</span>
+            <h2>{{ completed_orders_count|default:"0" }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- Orders table -->
+    <div class="orders-section">
+
+        <div class="orders-section-header">
+
+            <h2>All Customer Orders</h2>
+
+            <span class="orders-count">
+                {{ orders|length }} order{{ orders|length|pluralize }}
+            </span>
+
+        </div>
+
+
+        {% if orders %}
+
+            <div class="table-wrapper">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order Number</th>
+                            <th>Customer</th>
+                            <th>Delivery Location</th>
+                            <th>Order Date</th>
+                            <th>Total Amount</th>
+                            <th>Order Status</th>
+                            <th>Payment</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="order-number">
+                                        #{{ order.order_number|truncatechars:13 }}
+                                    </span>
+                                    <span class="order-subtext">
+                                        Order reference
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="order-customer">
+                                        {{ order.customer.get_full_name|default:order.customer.username }}
+                                    </span>
+
+                                    <span class="order-subtext">
+                                        {{ order.delivery_phone|default:order.customer.phone_number }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    {{ order.delivery_address|default:"Not provided" }}
+
+                                    {% if order.delivery_town %}
+                                        <span class="order-subtext">
+                                            {{ order.delivery_town }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+
+                                <td>
+                                    {{ order.created_at|date:"d M Y" }}
+
+                                    <span class="order-subtext">
+                                        {{ order.created_at|date:"h:i A" }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="order-total">
+                                        KSh {{ order.total_amount|floatformat:2 }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    {% with status=order.status|lower %}
+                                        <span class="status-badge
+                                            {% if status == 'pending' %}status-pending
+                                            {% elif status == 'confirmed' %}status-confirmed
+                                            {% elif status == 'processing' %}status-processing
+                                            {% elif status == 'ready' %}status-ready
+                                            {% elif status == 'completed' %}status-completed
+                                            {% elif status == 'cancelled' %}status-cancelled
+                                            {% else %}status-default{% endif %}">
+
+                                            {{ order.get_status_display }}
+
+                                        </span>
+                                    {% endwith %}
+                                </td>
+
+
+                                <td>
+                                    {% with payment_status=order.payment_status|lower %}
+                                        <span class="status-badge
+                                            {% if payment_status == 'paid' %}payment-paid
+                                            {% elif payment_status == 'pending' %}payment-pending
+                                            {% elif payment_status == 'unpaid' %}payment-unpaid
+                                            {% elif payment_status == 'failed' %}payment-failed
+                                            {% elif payment_status == 'refunded' %}payment-refunded
+                                            {% else %}payment-default{% endif %}">
+
+                                            {{ order.get_payment_status_display }}
+
+                                        </span>
+                                    {% endwith %}
+                                </td>
+
+
+                                <td>
+                                    {% if order.pk %}
+                                        <span class="order-subtext">
+                                            Order recorded
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
             </div>
-        {% endfor %}
 
-    {% else %}
+        {% else %}
 
-        <h2>No Orders Yet</h2>
+            <div class="empty-state">
 
-        <p>
-            Customer orders will appear here when the GASLINK
-            ordering system is connected.
-        </p>
+                <div class="empty-icon">📦</div>
 
-    {% endif %}
+                <h2>No Orders Yet</h2>
+
+                <p>
+                    You have not received any customer orders yet.
+                    Once customers purchase products from
+                    {{ vendor.business_name }}, their orders will
+                    appear here for management and processing.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
 
 </div>
-
-<br>
-
-<a href="{% url 'vendors:dashboard' %}" class="btn">
-    Back to Dashboard
-</a>
 
 {% endblock %}

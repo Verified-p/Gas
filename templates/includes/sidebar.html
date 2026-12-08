@@ -7,6 +7,7 @@
 
     <div class="sidebar-menu">
 
+        <!-- GENERAL DASHBOARD -->
         <a href="{% url 'accounts:dashboard' %}" class="sidebar-link">
             <span>▦</span>
             Dashboard
@@ -14,6 +15,7 @@
 
         {% if user.role == 'CUSTOMER' %}
 
+            <!-- CUSTOMER SHOPPING -->
             <div class="sidebar-section">SHOPPING</div>
 
             <a href="{% url 'products:list' %}" class="sidebar-link">
@@ -26,6 +28,20 @@
                 Find Vendors
             </a>
 
+            <!-- CUSTOMER ORDERS AND PAYMENTS -->
+            <div class="sidebar-section">ORDERS & PAYMENTS</div>
+
+            <a href="{% url 'orders:history' %}" class="sidebar-link">
+                <span>▤</span>
+                My Orders
+            </a>
+
+            <a href="{% url 'payments:history' %}" class="sidebar-link">
+                <span>💳</span>
+                Payment History
+            </a>
+
+            <!-- CUSTOMER ACCOUNT -->
             <div class="sidebar-section">MY ACCOUNT</div>
 
             <a href="{% url 'accounts:profile' %}" class="sidebar-link">
@@ -35,6 +51,7 @@
 
         {% elif user.role == 'VENDOR' %}
 
+            <!-- VENDOR MANAGEMENT -->
             <div class="sidebar-section">BUSINESS MANAGEMENT</div>
 
             <a href="{% url 'vendors:dashboard' %}" class="sidebar-link">
@@ -64,6 +81,7 @@
 
         {% elif user.role == 'RIDER' %}
 
+            <!-- RIDER MANAGEMENT -->
             <div class="sidebar-section">DELIVERY MANAGEMENT</div>
 
             <a href="{% url 'deliveries:assigned_deliveries' %}" class="sidebar-link">
@@ -78,6 +96,7 @@
 
         {% elif user.role == 'ADMIN' %}
 
+            <!-- ADMIN MANAGEMENT -->
             <div class="sidebar-section">PLATFORM MANAGEMENT</div>
 
             <a href="{% url 'vendors:list' %}" class="sidebar-link">
@@ -96,12 +115,13 @@
             </a>
 
             <a href="/admin/" class="sidebar-link">
-                <span>⚙</span>
-                Administration
+                <span>💳</span>
+                Payments & Administration
             </a>
 
         {% endif %}
 
+        <!-- ACCOUNT -->
         <div class="sidebar-section">ACCOUNT</div>
 
         <a href="{% url 'accounts:profile' %}" class="sidebar-link">
@@ -160,6 +180,7 @@
         border-radius: 7px;
         color: #e1eee5;
         font-size: 13px;
+        text-decoration: none;
         transition: 0.2s ease;
     }
 

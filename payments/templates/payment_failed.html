@@ -1,0 +1,312 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Payment Failed | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .failed-wrapper {
+        max-width: 750px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .failed-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 35px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .failed-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #fee2e2;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .failed-card h1 {
+        color: #172b4d;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .failed-description {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .payment-details {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 22px;
+        text-align: left;
+        margin-bottom: 25px;
+    }
+
+    .payment-details h2 {
+        color: #172b4d;
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 11px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-row span {
+        color: #64748b;
+    }
+
+    .detail-row strong {
+        color: #334155;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .amount {
+        color: #172b4d !important;
+        font-size: 19px;
+    }
+
+    .failed-label {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #fee2e2;
+        color: #991b1b;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .error-notice {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .help-notice {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .btn-primary {
+        background: #16a34a;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: #15803d;
+        color: #fff;
+    }
+
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .btn-secondary:hover {
+        background: #cbd5e1;
+        color: #172b4d;
+    }
+
+    @media (max-width: 600px) {
+        .failed-card {
+            padding: 23px 17px;
+        }
+
+        .failed-card h1 {
+            font-size: 23px;
+        }
+
+        .detail-row {
+            font-size: 12px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="failed-wrapper">
+
+    <div class="failed-card">
+
+        <div class="failed-icon">
+            !
+        </div>
+
+        <h1>Payment Could Not Be Completed</h1>
+
+        <p class="failed-description">
+            We could not confirm your payment. Do not worry:
+            your order details are still available.
+            You can review the payment information and try again.
+        </p>
+
+
+        <!-- PAYMENT DETAILS -->
+        <div class="payment-details">
+
+            <h2>Payment Information</h2>
+
+            <div class="detail-row">
+                <span>Payment Reference</span>
+                <strong>{{ payment.payment_reference }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Order Number</span>
+                <strong>{{ payment.order.order_number }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment Method</span>
+                <strong>{{ payment.get_method_display }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Amount</span>
+                <strong class="amount">
+                    KSh {{ payment.amount|floatformat:2 }}
+                </strong>
+            </div>
+
+            {% if payment.phone_number %}
+                <div class="detail-row">
+                    <span>Phone Number</span>
+                    <strong>{{ payment.phone_number }}</strong>
+                </div>
+            {% endif %}
+
+            <div class="detail-row">
+                <span>Payment Status</span>
+                <strong>
+                    <span class="failed-label">
+                        {{ payment.get_status_display }}
+                    </span>
+                </strong>
+            </div>
+
+            {% if payment.result_code %}
+                <div class="detail-row">
+                    <span>Result Code</span>
+                    <strong>{{ payment.result_code }}</strong>
+                </div>
+            {% endif %}
+
+            <div class="detail-row">
+                <span>Date Initiated</span>
+                <strong>{{ payment.created_at|date:"d M Y, H:i" }}</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-notice">
+            <strong>Payment Information:</strong>
+
+            {% if payment.result_description %}
+                {{ payment.result_description }}
+            {% else %}
+                The transaction was not completed or Safaricom did not
+                confirm the payment. Please check your phone and M-Pesa
+                transaction status before trying again.
+            {% endif %}
+        </div>
+
+
+        <!-- HELP INFORMATION -->
+        <div class="help-notice">
+            <strong>What should you do?</strong>
+            <ul>
+                <li>Check that your M-Pesa account has sufficient funds.</li>
+                <li>Confirm that you entered the correct phone number.</li>
+                <li>Ensure your phone can receive M-Pesa prompts.</li>
+                <li>If money was deducted, do not pay again until the transaction is checked.</li>
+            </ul>
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+
+            <a
+                href="{% url 'payments:pay' payment.order.id %}"
+                class="btn btn-primary"
+            >
+                Try Payment Again
+            </a>
+
+            <a
+                href="{% url 'orders:history' %}"
+                class="btn btn-secondary"
+            >
+                View My Orders
+            </a>
+
+            <a
+                href="{% url 'payments:history' %}"
+                class="btn btn-secondary"
+            >
+                Payment History
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

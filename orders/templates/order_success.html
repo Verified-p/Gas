@@ -6,9 +6,9 @@
 {% block extra_css %}
 <style>
     .success-page {
-        max-width: 850px;
+        max-width: 900px;
         margin: 35px auto;
-        padding-bottom: 40px;
+        padding: 0 10px 45px;
     }
 
     .success-header {
@@ -42,48 +42,128 @@
     .success-header p {
         color: #547263;
         line-height: 1.7;
+        margin: 0;
+    }
+
+    .payment-notice {
+        background: #fff8e6;
+        border: 1px solid #f2dfaa;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 25px;
+        color: #795b13;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .payment-notice strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #72520b;
+        font-size: 14px;
+    }
+
+    .section-heading {
+        color: #263238;
+        font-size: 20px;
+        margin-bottom: 17px;
     }
 
     .success-order {
         background: white;
         border: 1px solid #edf0ed;
-        padding: 21px;
+        padding: 22px;
         border-radius: 12px;
+        margin-bottom: 17px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.03);
+    }
+
+    .order-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
         margin-bottom: 15px;
     }
 
     .success-order h3 {
         color: #087443;
-        margin-bottom: 10px;
+        margin: 0;
+        font-size: 17px;
         overflow-wrap: anywhere;
+    }
+
+    .order-status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 700;
     }
 
     .success-order p {
         color: #718096;
         font-size: 14px;
-        margin: 7px 0;
+        margin: 9px 0;
+    }
+
+    .success-order p strong {
+        color: #374151;
     }
 
     .success-total {
         color: #087443 !important;
         font-weight: 800;
-        font-size: 17px !important;
+        font-size: 18px !important;
+        margin-top: 14px !important;
     }
 
-    .success-actions {
+    .payment-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .payment-unpaid,
+    .payment-failed {
+        background: #fff1f0;
+        color: #b42318;
+    }
+
+    .payment-pending {
+        background: #fff8e6;
+        color: #946200;
+    }
+
+    .payment-paid {
+        background: #e8f5ee;
+        color: #087443;
+    }
+
+    .payment-actions {
         display: flex;
+        align-items: center;
         gap: 12px;
-        justify-content: center;
         flex-wrap: wrap;
-        margin-top: 25px;
+        border-top: 1px solid #edf0ed;
+        margin-top: 17px;
+        padding-top: 16px;
     }
 
     .success-btn {
-        padding: 12px 20px;
+        display: inline-block;
+        padding: 11px 17px;
         border-radius: 8px;
         text-decoration: none;
         font-weight: 700;
-        font-size: 14px;
+        font-size: 13px;
+        text-align: center;
+        transition: background .2s ease;
     }
 
     .primary-btn {
@@ -91,9 +171,65 @@
         color: white;
     }
 
+    .primary-btn:hover {
+        background: #055c35;
+    }
+
     .secondary-btn {
         background: #e8f5ee;
         color: #087443;
+    }
+
+    .secondary-btn:hover {
+        background: #d8eddf;
+    }
+
+    .disabled-payment {
+        color: #946200;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .success-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .empty-orders {
+        background: white;
+        border: 1px solid #edf0ed;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        color: #718096;
+    }
+
+    @media(max-width: 600px) {
+        .success-header {
+            padding: 25px 15px;
+        }
+
+        .success-header h1 {
+            font-size: 21px;
+        }
+
+        .success-order {
+            padding: 17px;
+        }
+
+        .payment-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .success-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
     }
 </style>
 {% endblock %}
@@ -101,6 +237,7 @@
 {% block content %}
 <div class="success-page">
 
+    <!-- ORDER SUBMISSION CONFIRMATION -->
     <div class="success-header">
 
         <div class="success-icon">✓</div>
@@ -115,7 +252,22 @@
 
     </div>
 
-    <h2 style="color:#263238;margin-bottom:17px;">
+    <!-- PAYMENT INFORMATION -->
+    <div class="payment-notice">
+
+        <strong>Important: Complete Your Payment</strong>
+
+        Your orders have been created successfully, but this does not
+        mean that payment has been completed.
+
+        Each vendor order must be paid for separately. Select
+        <strong>M-Pesa STK Push</strong> or
+        <strong>Cash on Delivery</strong> using the Pay Now button
+        for the corresponding order.
+
+    </div>
+
+    <h2 class="section-heading">
         Order Confirmations
     </h2>
 
@@ -123,7 +275,15 @@
 
         <div class="success-order">
 
-            <h3>Order #{{ order.order_number }}</h3>
+            <div class="order-top">
+
+                <h3>Order #{{ order.order_number }}</h3>
+
+                <span class="order-status">
+                    {{ order.get_status_display }}
+                </span>
+
+            </div>
 
             <p>
                 <strong>Vendor:</strong>
@@ -136,31 +296,109 @@
             </p>
 
             <p>
-                <strong>Status:</strong>
-                {{ order.get_status_display }}
+                <strong>Order Date:</strong>
+                {{ order.created_at|date:"d M Y, H:i" }}
             </p>
 
             <p class="success-total">
                 Total: KSh {{ order.total_amount|floatformat:2 }}
             </p>
 
-            <a href="{% url 'orders:order_detail' order.pk %}"
-               style="color:#087443;text-decoration:none;font-size:13px;font-weight:700;">
-                View Order Details →
-            </a>
+            <p>
+                <strong>Payment Status:</strong>
 
+                {% if order.payment_status == 'PAID' %}
+
+                    <span class="payment-status payment-paid">
+                        Paid
+                    </span>
+
+                {% elif order.payment_status == 'PENDING' %}
+
+                    <span class="payment-status payment-pending">
+                        Payment Pending
+                    </span>
+
+                {% elif order.payment_status == 'FAILED' %}
+
+                    <span class="payment-status payment-failed">
+                        Payment Failed
+                    </span>
+
+                {% elif order.payment_status == 'REFUNDED' %}
+
+                    <span class="payment-status payment-failed">
+                        Refunded
+                    </span>
+
+                {% else %}
+
+                    <span class="payment-status payment-unpaid">
+                        Unpaid
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+            <div class="payment-actions">
+
+                {% if order.payment_status == 'PAID' %}
+
+                    <span class="disabled-payment">
+                        ✓ Payment completed successfully.
+                    </span>
+
+                {% else %}
+
+                    <a href="{% url 'payments:pay' order.id %}"
+                       class="success-btn primary-btn">
+                        {% if order.payment_status == 'PENDING' %}
+                            View Payment
+                        {% elif order.payment_status == 'FAILED' %}
+                            Retry Payment
+                        {% else %}
+                            Pay Now
+                        {% endif %}
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'orders:order_detail' order.pk %}"
+                   class="success-btn secondary-btn">
+                    View Order Details
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-orders">
+            <p>No order confirmations were found.</p>
+
+            <a href="{% url 'products:list' %}"
+               class="success-btn primary-btn">
+                Browse Products
+            </a>
         </div>
 
     {% endfor %}
 
+    <!-- GENERAL NAVIGATION -->
     <div class="success-actions">
-        <a href="{% url 'orders:order_list' %}" class="success-btn primary-btn">
+
+        <a href="{% url 'orders:order_list' %}"
+           class="success-btn primary-btn">
             View My Orders
         </a>
 
-        <a href="{% url 'products:list' %}" class="success-btn secondary-btn">
+        <a href="{% url 'products:list' %}"
+           class="success-btn secondary-btn">
             Continue Shopping
         </a>
+
     </div>
 
 </div>

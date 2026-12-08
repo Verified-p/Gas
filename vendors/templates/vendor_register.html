@@ -1,13 +1,20 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Register Your Business | GASLINK KISII{% endblock %}
+{% block title %}
+    {% if is_edit %}
+        Edit Business Profile | GASLINK KISII
+    {% else %}
+        Register Your Business | GASLINK KISII
+    {% endif %}
+{% endblock %}
 
 {% block extra_css %}
 <style>
     .register-wrapper {
-        max-width: 750px;
-        margin: 20px auto;
+        max-width: 950px;
+        margin: 30px auto 50px;
+        padding: 0 15px;
     }
 
     .page-heading {
@@ -16,31 +23,287 @@
 
     .page-heading h1 {
         color: #087443;
+        font-size: 29px;
+        font-weight: 700;
         margin-bottom: 8px;
     }
 
-    .form-section {
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    }
-
-    .form-section label {
-        font-weight: 600;
-    }
-
-    .form-section button {
-        width: 100%;
-        margin-top: 10px;
+    .page-heading p {
+        color: #64748b;
+        line-height: 1.6;
     }
 
     .form-note {
         background: #fff8e1;
         border-left: 4px solid #e5a000;
-        padding: 15px;
+        padding: 16px 18px;
+        margin-bottom: 22px;
+        border-radius: 7px;
+        color: #72520a;
+        line-height: 1.6;
+    }
+
+    .form-section {
+        background: #fff;
+        padding: 28px;
+        margin-bottom: 22px;
+        border-radius: 13px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.045);
+        border: 1px solid #e8eee9;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 22px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #edf1ee;
+    }
+
+    .section-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #e8f5ed;
+        color: #087443;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+        color: #163d2c;
+        margin: 0 0 4px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+        color: #718096;
+        margin: 0;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .form-group {
+        min-width: 0;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .required {
+        color: #dc2626;
+    }
+
+    .form-control,
+    .form-group input:not([type="checkbox"]),
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid #d8e0da;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #26352c;
+        background: #fff;
+        box-sizing: border-box;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-control:focus,
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #087443;
+        box-shadow: 0 0 0 3px rgba(8,116,67,.10);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 95px;
+    }
+
+    .field-help {
+        display: block;
+        color: #829087;
+        font-size: 12px;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+
+    .errorlist {
+        display: block;
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 6px;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .errorlist li {
+        margin-bottom: 3px;
+    }
+
+    .general-errors {
+        background: #fef2f2;
+        color: #991b1b;
+        padding: 13px 16px;
+        border-radius: 8px;
         margin-bottom: 20px;
-        border-radius: 5px;
+    }
+
+    .map-instructions {
+        background: #f0f8f3;
+        border: 1px solid #d5eadc;
+        padding: 17px;
+        border-radius: 9px;
+        margin-bottom: 20px;
+        line-height: 1.7;
+        color: #315b43;
+        font-size: 13px;
+    }
+
+    .map-instructions a {
+        display: inline-block;
+        color: #087443;
+        font-weight: 700;
+        margin-top: 7px;
+        text-decoration: none;
+    }
+
+    .map-instructions a:hover {
+        text-decoration: underline;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 15px;
+        background: #f8faf9;
+        border: 1px solid #e5ece7;
+        border-radius: 9px;
+        min-height: 75px;
+        box-sizing: border-box;
+    }
+
+    .checkbox-group input {
+        width: 18px;
+        height: 18px;
+        accent-color: #087443;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        line-height: 1.5;
+    }
+
+    .checkbox-group small {
+        display: block;
+        color: #829087;
+        font-weight: 400;
+        margin-top: 3px;
+    }
+
+    .security-note {
+        background: #f0f8f3;
+        border: 1px solid #d5eadc;
+        padding: 14px 16px;
+        border-radius: 8px;
+        color: #315b43;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-submit {
+        background: #087443;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background .2s;
+    }
+
+    .btn-submit:hover {
+        background: #065c35;
+    }
+
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 22px;
+        border: 1px solid #d5ddd7;
+        color: #475569;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-cancel:hover {
+        background: #f1f5f2;
+    }
+
+    @media(max-width: 650px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .form-group.full-width {
+            grid-column: auto;
+        }
+
+        .form-section {
+            padding: 20px 16px;
+        }
+
+        .page-heading h1 {
+            font-size: 24px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn-submit,
+        .btn-cancel {
+            width: 100%;
+            box-sizing: border-box;
+        }
     }
 </style>
 {% endblock %}
@@ -49,36 +312,473 @@
 
 <div class="register-wrapper">
 
+    <!-- PAGE HEADING -->
     <div class="page-heading">
-        <h1>Register Your LPG Business</h1>
-        <p>Join GASLINK KISII and connect your business with customers.</p>
-    </div>
 
-    <div class="form-note">
-        <strong>Important:</strong>
-        Your application will be reviewed by the administrator.
-        You will receive vendor access after approval.
-    </div>
+        <h1>
+            {% if is_edit %}
+                Update Your Business Profile
+            {% else %}
+                Register Your LPG Business
+            {% endif %}
+        </h1>
 
-    <div class="form-section">
-
-        <h2>Business Information</h2>
-
-        <p>Provide accurate information about your LPG business.</p>
-
-        <br>
-
-        <form method="POST">
-            {% csrf_token %}
-
-            {{ form.as_p }}
-
-            <button type="submit">
-                Submit Vendor Application
-            </button>
-        </form>
+        <p>
+            {% if is_edit %}
+                Keep your business information, location and service details up to date.
+            {% else %}
+                Join GASLINK KISII and connect your LPG business with customers looking for reliable gas products and delivery services.
+            {% endif %}
+        </p>
 
     </div>
+
+    <!-- REGISTRATION NOTICE -->
+    {% if not is_edit %}
+
+        <div class="form-note">
+            <strong>Important: Vendor approval required</strong><br>
+            Your business application will be reviewed by the GASLINK KISII administrator.
+            You will receive access to vendor management features after approval.
+            Please provide accurate business and account information.
+        </div>
+
+    {% endif %}
+
+    <!-- MAIN FORM -->
+    <form method="POST" novalidate>
+
+        {% csrf_token %}
+
+        <!-- GENERAL ERRORS -->
+        {% if form.non_field_errors or account_form.non_field_errors %}
+
+            <div class="general-errors">
+
+                {{ form.non_field_errors }}
+                {{ account_form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+        <!-- BUSINESS INFORMATION -->
+        <div class="form-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">🏢</div>
+
+                <div>
+                    <h2>Business Information</h2>
+                    <p>Tell customers about your LPG business.</p>
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="{{ form.business_name.id_for_label }}">
+                        Business Name <span class="required">*</span>
+                    </label>
+
+                    {{ form.business_name }}
+                    {{ form.business_name.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.business_registration_number.id_for_label }}">
+                        Business Registration Number
+                    </label>
+
+                    {{ form.business_registration_number }}
+                    {{ form.business_registration_number.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.phone_number.id_for_label }}">
+                        Business Phone Number <span class="required">*</span>
+                    </label>
+
+                    {{ form.phone_number }}
+                    {{ form.phone_number.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.email.id_for_label }}">
+                        Business Email <span class="required">*</span>
+                    </label>
+
+                    {{ form.email }}
+                    {{ form.email.errors }}
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.website.id_for_label }}">
+                        Business Website
+                    </label>
+
+                    {{ form.website }}
+                    {{ form.website.errors }}
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Business Description
+                    </label>
+
+                    {{ form.description }}
+                    {{ form.description.errors }}
+
+                    <small class="field-help">
+                        Explain the LPG products, services and brands your business offers.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUSINESS LOCATION -->
+        <div class="form-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">📍</div>
+
+                <div>
+                    <h2>Business Location</h2>
+                    <p>Help customers find your physical business location.</p>
+                </div>
+
+            </div>
+
+            <div class="map-instructions">
+
+                <strong>How to get your Google Maps location</strong>
+
+                <ol>
+                    <li>Open Google Maps.</li>
+                    <li>Search for your business or locate it on the map.</li>
+                    <li>Select the correct location.</li>
+                    <li>Click or tap Share and copy the location link.</li>
+                    <li>Paste the link in the Google Maps Location field below.</li>
+                </ol>
+
+                <a href="https://www.google.com/maps/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open Google Maps ↗
+                </a>
+
+                <p>
+                    You can also provide GPS coordinates if you have them.
+                    Both latitude and longitude must be entered together.
+                </p>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.address.id_for_label }}">
+                        Physical Business Address <span class="required">*</span>
+                    </label>
+
+                    {{ form.address }}
+                    {{ form.address.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.landmark.id_for_label }}">
+                        Nearby Landmark
+                    </label>
+
+                    {{ form.landmark }}
+                    {{ form.landmark.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.town.id_for_label }}">
+                        Town <span class="required">*</span>
+                    </label>
+
+                    {{ form.town }}
+                    {{ form.town.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.county.id_for_label }}">
+                        County <span class="required">*</span>
+                    </label>
+
+                    {{ form.county }}
+                    {{ form.county.errors }}
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.google_maps_url.id_for_label }}">
+                        Google Maps Location Link
+                    </label>
+
+                    {{ form.google_maps_url }}
+                    {{ form.google_maps_url.errors }}
+
+                    <small class="field-help">
+                        Paste the Google Maps sharing link for your business.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.latitude.id_for_label }}">
+                        GPS Latitude
+                    </label>
+
+                    {{ form.latitude }}
+                    {{ form.latitude.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.longitude.id_for_label }}">
+                        GPS Longitude
+                    </label>
+
+                    {{ form.longitude }}
+                    {{ form.longitude.errors }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUSINESS OPERATIONS -->
+        <div class="form-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">🕒</div>
+
+                <div>
+                    <h2>Business Operations</h2>
+                    <p>Tell customers when and how they can access your services.</p>
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.business_hours.id_for_label }}">
+                        Operating Hours
+                    </label>
+
+                    {{ form.business_hours }}
+                    {{ form.business_hours.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="checkbox-group">
+
+                        {{ form.delivery_available }}
+
+                        <label for="{{ form.delivery_available.id_for_label }}">
+                            Delivery Available
+
+                            <small>
+                                Customers can request delivery to their locations.
+                            </small>
+                        </label>
+
+                    </div>
+
+                    {{ form.delivery_available.errors }}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="checkbox-group">
+
+                        {{ form.pickup_available }}
+
+                        <label for="{{ form.pickup_available.id_for_label }}">
+                            Customer Pickup Available
+
+                            <small>
+                                Customers can collect products from your business.
+                            </small>
+                        </label>
+
+                    </div>
+
+                    {{ form.pickup_available.errors }}
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="{{ form.service_area.id_for_label }}">
+                        Delivery Service Areas
+                    </label>
+
+                    {{ form.service_area }}
+                    {{ form.service_area.errors }}
+
+                    <small class="field-help">
+                        List the towns, estates or areas where your business provides delivery services.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VENDOR ACCOUNT SECURITY -->
+        {% if not is_edit %}
+
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">🔐</div>
+
+                    <div>
+                        <h2>Create Your Vendor Account</h2>
+                        <p>Set up the password you will use to access GASLINK KISII.</p>
+                    </div>
+
+                </div>
+
+                <div class="security-note">
+
+                    Your vendor account will remain pending until an administrator
+                    approves your business application. After approval, you can log
+                    in using your registered account credentials.
+
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="{{ account_form.first_name.id_for_label }}">
+                            First Name <span class="required">*</span>
+                        </label>
+
+                        {{ account_form.first_name }}
+                        {{ account_form.first_name.errors }}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ account_form.last_name.id_for_label }}">
+                            Last Name <span class="required">*</span>
+                        </label>
+
+                        {{ account_form.last_name }}
+                        {{ account_form.last_name.errors }}
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ account_form.email.id_for_label }}">
+                            Account Email Address <span class="required">*</span>
+                        </label>
+
+                        {{ account_form.email }}
+                        {{ account_form.email.errors }}
+
+                        <small class="field-help">
+                            This email will be associated with your vendor account.
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ account_form.password1.id_for_label }}">
+                            Create Password <span class="required">*</span>
+                        </label>
+
+                        {{ account_form.password1 }}
+                        {{ account_form.password1.errors }}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ account_form.password2.id_for_label }}">
+                            Confirm Password <span class="required">*</span>
+                        </label>
+
+                        {{ account_form.password2 }}
+                        {{ account_form.password2.errors }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- FORM ACTIONS -->
+        <div class="form-actions">
+
+            {% if is_edit %}
+
+                <a href="{% url 'vendors:profile' %}" class="btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn-submit">
+                    Save Business Changes
+                </button>
+
+            {% else %}
+
+                <button type="submit" class="btn-submit">
+                    Submit Vendor Application
+                </button>
+
+            {% endif %}
+
+        </div>
+
+    </form>
 
 </div>
 

@@ -11,7 +11,6 @@
         padding-bottom: 40px;
     }
 
-    /* Back Navigation */
     .back-link {
         display: inline-block;
         color: #087443;
@@ -26,7 +25,6 @@
         transform: translateX(-3px);
     }
 
-    /* Main Layout */
     .detail-wrapper {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -38,7 +36,6 @@
         box-shadow: 0 4px 20px rgba(0,0,0,0.045);
     }
 
-    /* Product Image */
     .detail-image {
         min-height: 390px;
         background: linear-gradient(145deg, #f1f8f3, #e7f2ea);
@@ -77,7 +74,6 @@
         font-size: 14px;
     }
 
-    /* Product Information */
     .detail-info {
         padding: 5px 0;
     }
@@ -117,7 +113,6 @@
         margin-bottom: 3px;
     }
 
-    /* Product Specifications */
     .specifications {
         border-top: 1px solid #edf0ed;
         margin-top: 20px;
@@ -160,7 +155,6 @@
         font-size: 12px;
     }
 
-    /* Description */
     .description-section {
         margin-top: 25px;
     }
@@ -177,7 +171,6 @@
         line-height: 1.8;
     }
 
-    /* Vendor Information */
     .vendor-box {
         background: #f5faf6;
         border: 1px solid #e0eee4;
@@ -205,7 +198,61 @@
         margin: 7px 0;
     }
 
-    /* Shopping Cart Actions */
+    /* PAYMENT INFORMATION */
+    .payment-info-box {
+        margin-top: 22px;
+        padding: 20px;
+        border: 1px solid #dcece2;
+        background: #f8fcf9;
+        border-radius: 12px;
+    }
+
+    .payment-info-box h3 {
+        color: #263238;
+        font-size: 17px;
+        margin-bottom: 7px;
+    }
+
+    .payment-intro {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .payment-methods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .payment-method {
+        background: white;
+        border: 1px solid #e2ebe5;
+        border-radius: 10px;
+        padding: 14px;
+    }
+
+    .payment-method h4 {
+        color: #087443;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .payment-method p {
+        color: #718096;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .payment-note {
+        margin-top: 14px;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
     .detail-actions {
         display: flex;
         flex-wrap: wrap;
@@ -289,7 +336,6 @@
         margin-top: 3px;
     }
 
-    /* Responsive Design */
     @media(max-width: 800px) {
         .detail-wrapper {
             grid-template-columns: 1fr;
@@ -323,6 +369,10 @@
             font-size: 13px;
         }
 
+        .payment-methods {
+            grid-template-columns: 1fr;
+        }
+
         .add-cart-form {
             align-items: stretch;
         }
@@ -338,14 +388,13 @@
 
 <div class="product-detail-page">
 
-    <!-- Back Navigation -->
     <a href="{% url 'products:list' %}" class="back-link">
         ← Back to Marketplace
     </a>
 
     <div class="detail-wrapper">
 
-        <!-- Product Image -->
+        <!-- PRODUCT IMAGE -->
         <div class="detail-image">
 
             {% if product.image %}
@@ -359,7 +408,7 @@
 
         </div>
 
-        <!-- Product Information -->
+        <!-- PRODUCT INFORMATION -->
         <div class="detail-info">
 
             <span class="product-type">
@@ -373,7 +422,7 @@
                 KSh {{ product.price|floatformat:2 }}
             </div>
 
-            <!-- Product Specifications -->
+            <!-- PRODUCT SPECIFICATIONS -->
             <div class="specifications">
 
                 <div class="detail-row">
@@ -414,13 +463,13 @@
 
             </div>
 
-            <!-- Product Description -->
+            <!-- PRODUCT DESCRIPTION -->
             <div class="description-section">
                 <h3>Product Description</h3>
                 <p>{{ product.description|linebreaks }}</p>
             </div>
 
-            <!-- Vendor Information -->
+            <!-- VENDOR INFORMATION -->
             <div class="vendor-box">
 
                 <h3>Sold By</h3>
@@ -441,7 +490,48 @@
 
             </div>
 
-            <!-- Product Actions -->
+            <!-- ACCEPTED PAYMENT METHODS -->
+            <div class="payment-info-box">
+
+                <h3>Available Payment Methods</h3>
+
+                <p class="payment-intro">
+                    GASLINK KISII provides convenient payment options
+                    when ordering this product.
+                </p>
+
+                <div class="payment-methods">
+
+                    <div class="payment-method">
+                        <h4>📱 M-Pesa</h4>
+                        <p>
+                            Pay securely using M-Pesa STK Push.
+                            A payment request will be sent to your
+                            registered mobile number or the number
+                            you provide during checkout.
+                        </p>
+                    </div>
+
+                    <div class="payment-method">
+                        <h4>💵 Cash on Delivery</h4>
+                        <p>
+                            Choose to pay in cash when your order
+                            is delivered. Payment is confirmed
+                            after the cash has been collected.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="payment-note">
+                    Payment selection and processing take place
+                    after you add products to your cart and complete
+                    checkout. You will not be charged on this page.
+                </p>
+
+            </div>
+
+            <!-- PRODUCT ACTIONS -->
             <div class="detail-actions">
 
                 {% if user.is_authenticated and user.id == product.vendor.owner_id %}
@@ -479,7 +569,8 @@
                         </button>
 
                         <p class="cart-note">
-                            Maximum available quantity: {{ product.stock_quantity }}
+                            Maximum available quantity:
+                            {{ product.stock_quantity }}
                         </p>
 
                     </form>

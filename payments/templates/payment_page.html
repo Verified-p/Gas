@@ -1,0 +1,444 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Make Payment | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-wrapper {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .payment-header {
+        margin-bottom: 25px;
+    }
+
+    .payment-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #172b4d;
+        margin-bottom: 8px;
+    }
+
+    .payment-header p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .payment-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+    .payment-card,
+    .order-summary {
+        background: #fff;
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e8edf3;
+    }
+
+    .section-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #172b4d;
+        margin-bottom: 8px;
+    }
+
+    .section-description {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .payment-options {
+        display: grid;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .payment-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid #dce3eb;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .payment-option:hover {
+        border-color: #16a34a;
+        background: #f8fff9;
+    }
+
+    .payment-option input {
+        margin-top: 5px;
+        accent-color: #16a34a;
+    }
+
+    .payment-option strong {
+        display: block;
+        color: #172b4d;
+        margin-bottom: 5px;
+    }
+
+    .payment-option small {
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .payment-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .mpesa-icon {
+        background: #e8f8ed;
+    }
+
+    .cod-icon {
+        background: #eff6ff;
+    }
+
+    .field-group {
+        margin-bottom: 22px;
+    }
+
+    .field-group label {
+        display: block;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 9px;
+    }
+
+    .field-group input {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        font-size: 15px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .field-group input:focus {
+        border-color: #16a34a;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+    }
+
+    .field-help {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .field-error,
+    .form-errors {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .form-errors ul,
+    .field-error ul {
+        padding-left: 18px;
+        margin: 5px 0;
+    }
+
+    .payment-notice {
+        padding: 14px;
+        border-radius: 9px;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .submit-payment {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 9px;
+        background: #16a34a;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .submit-payment:hover {
+        background: #15803d;
+    }
+
+    .cancel-link {
+        display: block;
+        text-align: center;
+        margin-top: 17px;
+        color: #64748b;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .cancel-link:hover {
+        color: #172b4d;
+    }
+
+    .summary-heading {
+        font-size: 19px;
+        font-weight: 700;
+        color: #172b4d;
+        margin-bottom: 22px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 17px;
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .summary-row strong {
+        color: #334155;
+        text-align: right;
+    }
+
+    .summary-divider {
+        border: none;
+        border-top: 1px solid #e2e8f0;
+        margin: 20px 0;
+    }
+
+    .total-row {
+        font-size: 17px;
+        font-weight: 700;
+        color: #172b4d;
+    }
+
+    .total-row strong {
+        color: #16a34a;
+        font-size: 21px;
+    }
+
+    .security-note {
+        margin-top: 22px;
+        padding: 13px;
+        border-radius: 9px;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .payment-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .payment-wrapper {
+            padding: 12px;
+            margin: 20px auto;
+        }
+
+        .payment-card,
+        .order-summary {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="payment-wrapper">
+
+    <div class="payment-header">
+        <h1>Complete Your Payment</h1>
+        <p>Choose your preferred payment method to complete your GASLINK order.</p>
+    </div>
+
+    <div class="payment-layout">
+
+        <!-- PAYMENT FORM -->
+        <div class="payment-card">
+
+            <h2 class="section-title">Payment Method</h2>
+            <p class="section-description">
+                Select how you would like to pay for your LPG order.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!-- PAYMENT OPTIONS -->
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <span class="payment-icon mpesa-icon">📱</span>
+
+                        <input
+                            type="radio"
+                            name="method"
+                            value="MPESA"
+                            {% if form.method.value == 'MPESA' or not form.method.value %}checked{% endif %}
+                        >
+
+                        <span>
+                            <strong>M-Pesa</strong>
+                            <small>
+                                Pay securely using Safaricom M-Pesa.
+                                You will receive an STK Push request on your phone.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <span class="payment-icon cod-icon">💵</span>
+
+                        <input
+                            type="radio"
+                            name="method"
+                            value="COD"
+                            {% if form.method.value == 'COD' %}checked{% endif %}
+                        >
+
+                        <span>
+                            <strong>Cash on Delivery</strong>
+                            <small>
+                                Pay the delivery personnel in cash when your LPG
+                                order arrives.
+                            </small>
+                        </span>
+                    </label>
+
+                </div>
+
+                {% if form.method.errors %}
+                    <div class="field-error">
+                        {{ form.method.errors }}
+                    </div>
+                {% endif %}
+
+                <!-- MPESA PHONE NUMBER -->
+                <div class="field-group">
+                    <label for="{{ form.phone_number.id_for_label }}">
+                        M-Pesa Phone Number
+                    </label>
+
+                    {{ form.phone_number }}
+
+                    <span class="field-help">
+                        Enter your Safaricom number, for example 0712345678.
+                    </span>
+
+                    {% if form.phone_number.errors %}
+                        <div class="field-error">
+                            {{ form.phone_number.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="payment-notice">
+                    <strong>Important:</strong>
+                    For M-Pesa, ensure your phone is switched on and nearby.
+                    For Cash on Delivery, payment will remain pending until
+                    the cash is confirmed as collected.
+                </div>
+
+                <button type="submit" class="submit-payment">
+                    Continue to Payment
+                </button>
+
+                <a href="{% url 'orders:history' %}" class="cancel-link">
+                    Cancel and return to my orders
+                </a>
+
+            </form>
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+        <div class="order-summary">
+
+            <h2 class="summary-heading">Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Order Number</span>
+                <strong>{{ order.order_number }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Vendor</span>
+                <strong>{{ order.vendor.business_name }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Recipient</span>
+                <strong>{{ order.recipient_name }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Phone</span>
+                <strong>{{ order.delivery_phone }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Location</span>
+                <strong>
+                    {{ order.delivery_address }}, {{ order.delivery_town }}
+                </strong>
+            </div>
+
+            <hr class="summary-divider">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <strong>KSh {{ order.delivery_fee|floatformat:2 }}</strong>
+            </div>
+
+            <hr class="summary-divider">
+
+            <div class="summary-row total-row">
+                <span>Total Amount</span>
+                <strong>KSh {{ order.total_amount|floatformat:2 }}</strong>
+            </div>
+
+            <div class="security-note">
+                🔒 Your order amount is calculated securely by GASLINK.
+                You cannot change the payment amount from this page.
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

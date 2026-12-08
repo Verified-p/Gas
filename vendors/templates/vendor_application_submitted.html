@@ -1,0 +1,111 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Application Submitted | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .confirmation-wrapper {
+        max-width: 650px;
+        margin: 65px auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .confirmation-card {
+        background: #fff;
+        padding: 45px 30px;
+        border-radius: 15px;
+        border: 1px solid #e5ece7;
+        box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    }
+
+    .success-icon {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e8f5ed;
+        color: #087443;
+        border-radius: 50%;
+        font-size: 35px;
+        margin: 0 auto 22px;
+    }
+
+    .confirmation-card h1 {
+        color: #087443;
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .confirmation-card p {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 18px;
+    }
+
+    .status-label {
+        display: inline-block;
+        padding: 9px 18px;
+        background: #fff8e1;
+        color: #926400;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 10px 0 22px;
+    }
+
+    .confirmation-button {
+        display: inline-block;
+        background: #087443;
+        color: white;
+        text-decoration: none;
+        padding: 13px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .confirmation-button:hover {
+        background: #065c35;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="confirmation-wrapper">
+
+    <div class="confirmation-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Application Submitted Successfully!</h1>
+
+        <p>
+            Thank you for choosing GASLINK KISII.
+            Your vendor registration application has been received.
+        </p>
+
+        <div class="status-label">
+            APPLICATION PENDING APPROVAL
+        </div>
+
+        <p>
+            Our administrator will review your business information.
+            You will be able to access your vendor dashboard after
+            your business application has been approved.
+        </p>
+
+        <p>
+            Please keep your registration details and password safe.
+        </p>
+
+        <a href="{% url 'home' %}" class="confirmation-button">
+            Return to Homepage
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

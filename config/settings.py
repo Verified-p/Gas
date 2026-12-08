@@ -12,8 +12,16 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 
+
+import os
+from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from the project root .env file.
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -149,3 +157,63 @@ AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'accounts:profile'
 LOGOUT_REDIRECT_URL = 'accounts:login'
+
+
+
+# =====================================================
+# GASLINK KISII - SAFARICOM DARAJA MPESA SETTINGS
+# =====================================================
+
+# Select the payment environment.
+MPESA_ENVIRONMENT = os.getenv(
+    'MPESA_ENVIRONMENT',
+    'sandbox'
+).strip().lower()
+
+# Only allow supported environments.
+if MPESA_ENVIRONMENT not in ['sandbox', 'production']:
+    raise ImproperlyConfigured(
+        'MPESA_ENVIRONMENT must be sandbox or production.'
+    )
+
+
+# Consumer API credentials.
+MPESA_CONSUMER_KEY = os.getenv(
+    'MPESA_CONSUMER_KEY',
+    ''
+)
+
+MPESA_CONSUMER_SECRET = os.getenv(
+    'MPESA_CONSUMER_SECRET',
+    ''
+)
+
+
+# Business configuration.
+MPESA_SHORTCODE = os.getenv(
+    'MPESA_SHORTCODE',
+    ''
+)
+
+MPESA_PASSKEY = os.getenv(
+    'MPESA_PASSKEY',
+    ''
+)
+
+
+# STK Push transaction type.
+MPESA_TRANSACTION_TYPE = os.getenv(
+    'MPESA_TRANSACTION_TYPE',
+    'CustomerPayBillOnline'
+)
+
+
+# Safaricom callback URL.
+MPESA_CALLBACK_URL = os.getenv(
+    'MPESA_CALLBACK_URL',
+    ''
+)
+
+
+# HTTP timeout for Daraja requests.
+MPESA_REQUEST_TIMEOUT = 30

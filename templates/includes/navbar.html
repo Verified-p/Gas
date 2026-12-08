@@ -7,10 +7,13 @@
         <span>FLAMORA <strong>KISII</strong></span>
     </a>
 
-    <!-- NAVIGATION LINKS --> 
+
+    <!-- NAVIGATION LINKS -->
     <div class="navbar-actions">
 
         {% if user.is_authenticated %}
+
+            <!-- GENERAL NAVIGATION -->
 
             <a href="{% url 'home' %}" class="navbar-link">
                 Home
@@ -24,37 +27,138 @@
                 Vendors
             </a>
 
-            <a href="{% url 'accounts:dashboard' %}" class="navbar-link">
+
+            <!-- CUSTOMER NAVIGATION -->
+
+            {% if user.role == 'CUSTOMER' %}
+
+                {% if not user.vendor %}
+                    <a href="{% url 'vendors:register' %}"
+                       class="navbar-register">
+                        Register Business
+                    </a>
+                {% endif %}
+
+            {% endif %}
+
+
+            <!-- VENDOR NAVIGATION -->
+
+            {% if user.role == 'VENDOR' %}
+
+                {% if user.vendor %}
+
+                    <a href="{% url 'vendors:profile' %}"
+                       class="navbar-link">
+                        My Business
+                    </a>
+
+                    {% if user.vendor.status == 'APPROVED' %}
+
+                        <a href="{% url 'vendors:dashboard' %}"
+                           class="navbar-vendor">
+                            Vendor Dashboard
+                        </a>
+
+                        <a href="{% url 'vendors:orders' %}"
+                           class="navbar-link">
+                            My Orders
+                        </a>
+
+                    {% elif user.vendor.status == 'PENDING' %}
+
+                        <a href="{% url 'vendors:profile' %}"
+                           class="navbar-status pending">
+                            Application Pending
+                        </a>
+
+                    {% elif user.vendor.status == 'REJECTED' %}
+
+                        <a href="{% url 'vendors:profile' %}"
+                           class="navbar-status rejected">
+                            Application Rejected
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a href="{% url 'vendors:register' %}"
+                       class="navbar-register">
+                        Register Business
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            <!-- ADMIN NAVIGATION -->
+
+            {% if user.role == 'ADMIN' %}
+
+                <a href="{% url 'admin:index' %}"
+                   class="navbar-link">
+                    Administration
+                </a>
+
+            {% endif %}
+
+
+            <!-- GENERAL ACCOUNT NAVIGATION -->
+
+            <a href="{% url 'accounts:dashboard' %}"
+               class="navbar-link">
                 Dashboard
             </a>
 
-            <a href="{% url 'accounts:profile' %}" class="navbar-link">
+            <a href="{% url 'accounts:profile' %}"
+               class="navbar-link">
                 My Profile
             </a>
 
+
+            <!-- USER INFORMATION -->
+
             <div class="navbar-user">
+
                 <span class="user-avatar">
                     {{ user.username|first|upper }}
                 </span>
 
                 <div class="user-details">
+
                     <strong>
                         {{ user.first_name|default:user.username }}
                     </strong>
-                    <small>{{ user.get_role_display }}</small>
+
+                    <small>
+                        {{ user.get_role_display }}
+                    </small>
+
                 </div>
+
             </div>
+
+
+            <!-- LOGOUT -->
 
             <form method="POST"
                   action="{% url 'accounts:logout' %}"
                   class="logout-form">
+
                 {% csrf_token %}
+
                 <button type="submit" class="logout-button">
                     Logout
                 </button>
+
             </form>
 
+
         {% else %}
+
+            <!-- PUBLIC NAVIGATION -->
 
             <a href="{% url 'home' %}" class="navbar-link">
                 Home
@@ -72,7 +176,8 @@
                 Login
             </a>
 
-            <a href="{% url 'accounts:register' %}" class="navbar-register">
+            <a href="{% url 'accounts:register' %}"
+               class="navbar-register">
                 Get Started
             </a>
 
@@ -82,7 +187,9 @@
 
 </nav>
 
+
 <style>
+
     * {
         box-sizing: border-box;
     }
@@ -103,6 +210,8 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
+    /* BRAND */
+
     .navbar-brand {
         display: flex;
         align-items: center;
@@ -118,13 +227,19 @@
         font-size: 25px;
     }
 
+
+    /* NAVIGATION CONTAINER */
+
     .navbar-actions {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 20px;
+        gap: 18px;
         flex-wrap: wrap;
     }
+
+
+    /* NORMAL LINKS */
 
     .navbar-link {
         color: #40574a;
@@ -138,6 +253,9 @@
     .navbar-link:hover {
         color: #087443;
     }
+
+
+    /* PRIMARY BUTTON */
 
     .navbar-register {
         background: #087443;
@@ -155,6 +273,52 @@
         background: #065b35;
         color: #ffffff;
     }
+
+
+    /* VENDOR DASHBOARD BUTTON */
+
+    .navbar-vendor {
+        background: #e8f5ed;
+        color: #087443;
+        border: 1px solid #cce8d6;
+        padding: 9px 13px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+    }
+
+    .navbar-vendor:hover {
+        background: #d7efdf;
+        color: #065b35;
+    }
+
+
+    /* VENDOR APPLICATION STATUS */
+
+    .navbar-status {
+        padding: 8px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .navbar-status.pending {
+        background: #fff7df;
+        color: #946200;
+    }
+
+    .navbar-status.rejected {
+        background: #feecec;
+        color: #b42318;
+    }
+
+
+    /* USER INFORMATION */
 
     .navbar-user {
         display: flex;
@@ -190,6 +354,9 @@
         font-size: 10px;
     }
 
+
+    /* LOGOUT */
+
     .logout-form {
         margin: 0;
     }
@@ -210,8 +377,11 @@
         background: #fff0f0;
     }
 
+
     /* TABLETS */
-    @media (max-width: 900px) {
+
+    @media (max-width: 1000px) {
+
         .top-navbar {
             padding: 12px 3%;
         }
@@ -223,10 +393,14 @@
         .navbar-brand {
             font-size: 18px;
         }
+
     }
 
+
     /* MOBILE PHONES */
+
     @media (max-width: 650px) {
+
         .top-navbar {
             flex-direction: column;
             align-items: flex-start;
@@ -250,5 +424,7 @@
         .user-details {
             display: none;
         }
+
     }
+
 </style>

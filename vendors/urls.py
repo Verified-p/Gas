@@ -5,13 +5,71 @@ from . import views
 app_name = 'vendors'
 
 urlpatterns = [
-    path('', views.vendor_list, name='list'),
 
-    path('register/', views.vendor_register, name='register'),
+    # ----------------------------------------------
+    # PUBLIC VENDOR DIRECTORY
+    # ----------------------------------------------
 
-    path('profile/', views.vendor_profile, name='profile'),
+    path(
+        '',
+        views.vendor_list,
+        name='list'
+    ),
 
-    path('dashboard/', views.vendor_dashboard, name='dashboard'),
+    # ----------------------------------------------
+    # VENDOR REGISTRATION
+    # ----------------------------------------------
 
-    path('orders/', views.vendor_orders, name='orders'),
+    path(
+        'register/',
+        views.vendor_register,
+        name='register'
+    ),
+
+    # ----------------------------------------------
+    # VENDOR APPLICATION CONFIRMATION
+    # ----------------------------------------------
+
+    path(
+        'application-submitted/',
+        views.vendor_application_submitted,
+        name='application_submitted'
+    ),
+
+    # ----------------------------------------------
+    # VENDOR BUSINESS PROFILE
+    # ----------------------------------------------
+
+    path(
+        'profile/',
+        views.vendor_profile,
+        name='profile'
+    ),
+
+    path(
+        'profile/edit/',
+        views.vendor_edit,
+        name='edit'
+    ),
+
+    # ----------------------------------------------
+    # VENDOR DASHBOARD
+    # ----------------------------------------------
+
+    path(
+        'dashboard/',
+        views.vendor_dashboard,
+        name='dashboard'
+    ),
+
+    # ----------------------------------------------
+    # VENDOR CUSTOMER ORDERS
+    # ----------------------------------------------
+
+    path(
+        'orders/',
+        views.vendor_orders,
+        name='orders'
+    ),
+
 ]

@@ -1,94 +1,540 @@
 
 {% extends 'base.html' %}
 
-{% block title %}LPG Vendors | GASLINK KISII{% endblock %}
+{% block title %}Find LPG Vendors | GASLINK KISII{% endblock %}
 
 {% block extra_css %}
 <style>
+    .vendor-directory {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 15px 0 40px;
+    }
+
     .directory-heading {
-        margin-bottom: 25px;
+        margin-bottom: 28px;
     }
 
     .directory-heading h1 {
         color: #087443;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .directory-heading p {
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .search-panel {
+        background: #fff;
+        padding: 22px;
+        border-radius: 14px;
+        border: 1px solid #e8eee9;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        margin-bottom: 28px;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        flex: 1;
+        min-width: 220px;
+        padding: 13px 15px;
+        border: 1px solid #dce5df;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .search-input:focus {
+        border-color: #087443;
+        box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.10);
+    }
+
+    .search-button {
+        background: #087443;
+        color: white;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .search-button:hover {
+        background: #065c35;
+    }
+
+    .clear-search {
+        display: inline-flex;
+        align-items: center;
+        color: #087443;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 4px;
+    }
+
+    .clear-search:hover {
+        text-decoration: underline;
+    }
+
+    .directory-results {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .directory-results h2 {
+        color: #1e293b;
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .result-count {
+        color: #64748b;
+        font-size: 14px;
     }
 
     .vendor-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
     }
 
     .vendor-item {
-        background: white;
-        padding: 24px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-        border: 1px solid #eee;
+        background: #fff;
+        border: 1px solid #e8eee9;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.045);
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
     }
 
-    .vendor-item h2 {
-        color: #087443;
+    .vendor-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 9px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .vendor-card-header {
+        background: linear-gradient(135deg, #087443, #0b9257);
+        padding: 22px;
+        color: #fff;
+    }
+
+    .vendor-card-header h3 {
         font-size: 20px;
-        margin-bottom: 12px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        color: #fff;
+        overflow-wrap: anywhere;
     }
 
-    .vendor-item p {
-        margin-bottom: 8px;
-        color: #666;
+    .vendor-location-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .vendor-card-body {
+        padding: 21px;
+        flex: 1;
+    }
+
+    .vendor-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .vendor-detail {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 13px;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-icon {
+        width: 20px;
+        flex-shrink: 0;
+        color: #087443;
+        font-weight: 800;
+    }
+
+    .vendor-detail strong {
+        color: #334155;
+    }
+
+    .vendor-services {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid #edf1ee;
+    }
+
+    .service-tag {
+        display: inline-block;
+        padding: 6px 10px;
+        background: #eaf6ef;
+        color: #087443;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .service-tag.unavailable {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+
+    .vendor-card-footer {
+        padding: 15px 21px;
+        border-top: 1px solid #edf1ee;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .vendor-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background 0.2s;
+    }
+
+    .call-action {
+        background: #087443;
+        color: white;
+    }
+
+    .call-action:hover {
+        background: #065c35;
+        color: white;
+    }
+
+    .map-action {
+        background: #eaf6ef;
+        color: #087443;
+    }
+
+    .map-action:hover {
+        background: #d7efdf;
+        color: #065c35;
+    }
+
+    .no-map {
+        color: #94a3b8;
+        font-size: 12px;
+        align-self: center;
     }
 
     .empty-state {
-        background: white;
-        padding: 35px;
+        background: #fff;
+        padding: 55px 25px;
         text-align: center;
-        border-radius: 10px;
+        border-radius: 14px;
+        border: 1px dashed #cbd5e1;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h2 {
+        color: #087443;
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        max-width: 520px;
+        margin: 0 auto 18px;
+        line-height: 1.6;
+    }
+
+    .empty-reset {
+        display: inline-block;
+        background: #087443;
+        color: #fff;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    .empty-reset:hover {
+        background: #065c35;
+        color: #fff;
+    }
+
+    @media (max-width: 600px) {
+        .directory-heading h1 {
+            font-size: 25px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+
+        .search-input,
+        .search-button {
+            width: 100%;
+        }
+
+        .vendor-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .vendor-card-footer {
+            flex-direction: column;
+        }
+
+        .vendor-action {
+            width: 100%;
+        }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 
-<div class="directory-heading">
-    <h1>Find LPG Vendors</h1>
-    <p>Discover approved LPG businesses available through GASLINK KISII.</p>
+<div class="vendor-directory">
+
+    <div class="directory-heading">
+        <h1>Find LPG Vendors</h1>
+        <p>
+            Discover approved LPG businesses, compare their locations,
+            and contact vendors offering gas products and delivery services
+            through GASLINK KISII.
+        </p>
+    </div>
+
+    <!-- Vendor and product search -->
+    <div class="search-panel">
+        <form method="GET" action="{% url 'vendors:list' %}" class="search-form">
+
+            <input
+                type="search"
+                name="q"
+                class="search-input"
+                placeholder="Search by vendor name, product, brand, town or location..."
+                value="{{ search_query|default:'' }}"
+                aria-label="Search LPG vendors"
+            >
+
+            <button type="submit" class="search-button">
+                Search Vendors
+            </button>
+
+            {% if search_query %}
+                <a href="{% url 'vendors:list' %}" class="clear-search">
+                    Clear Search
+                </a>
+            {% endif %}
+
+        </form>
+    </div>
+
+    <div class="directory-results">
+        <h2>
+            {% if search_query %}
+                Search Results
+            {% else %}
+                Approved LPG Businesses
+            {% endif %}
+        </h2>
+
+        <span class="result-count">
+            {{ vendors|length }} vendor{{ vendors|length|pluralize }} found
+        </span>
+    </div>
+
+    {% if vendors %}
+
+        <div class="vendor-grid">
+
+            {% for vendor in vendors %}
+
+                <article class="vendor-item">
+
+                    <div class="vendor-card-header">
+                        <h3>{{ vendor.business_name }}</h3>
+
+                        <div class="vendor-location-label">
+                            {{ vendor.town }}{% if vendor.county %}, {{ vendor.county }}{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="vendor-card-body">
+
+                        {% if vendor.description %}
+                            <p class="vendor-description">
+                                {{ vendor.description|truncatewords:25 }}
+                            </p>
+                        {% else %}
+                            <p class="vendor-description">
+                                LPG products and services available from this approved business.
+                            </p>
+                        {% endif %}
+
+                        <div class="vendor-detail">
+                            <span class="detail-icon">⌖</span>
+                            <span>
+                                <strong>Address:</strong>
+                                {{ vendor.address }}
+                            </span>
+                        </div>
+
+                        {% if vendor.landmark %}
+                            <div class="vendor-detail">
+                                <span class="detail-icon">◆</span>
+                                <span>
+                                    <strong>Landmark:</strong>
+                                    {{ vendor.landmark }}
+                                </span>
+                            </div>
+                        {% endif %}
+
+                        <div class="vendor-detail">
+                            <span class="detail-icon">☎</span>
+                            <span>
+                                <strong>Phone:</strong>
+                                {{ vendor.phone_number }}
+                            </span>
+                        </div>
+
+                        {% if vendor.email %}
+                            <div class="vendor-detail">
+                                <span class="detail-icon">@</span>
+                                <span>
+                                    <strong>Email:</strong>
+                                    {{ vendor.email }}
+                                </span>
+                            </div>
+                        {% endif %}
+
+                        {% if vendor.business_hours %}
+                            <div class="vendor-detail">
+                                <span class="detail-icon">◷</span>
+                                <span>
+                                    <strong>Business Hours:</strong>
+                                    {{ vendor.business_hours }}
+                                </span>
+                            </div>
+                        {% endif %}
+
+                        <div class="vendor-services">
+
+                            {% if vendor.delivery_available %}
+                                <span class="service-tag">
+                                    Delivery Available
+                                </span>
+                            {% else %}
+                                <span class="service-tag unavailable">
+                                    No Delivery
+                                </span>
+                            {% endif %}
+
+                            {% if vendor.pickup_available %}
+                                <span class="service-tag">
+                                    Store Pickup
+                                </span>
+                            {% else %}
+                                <span class="service-tag unavailable">
+                                    No Store Pickup
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="vendor-card-footer">
+
+                        <a
+                            href="tel:{{ vendor.phone_number }}"
+                            class="vendor-action call-action"
+                        >
+                            Call Vendor
+                        </a>
+
+                        {% if vendor.map_directions_url %}
+                            <a
+                                href="{{ vendor.map_directions_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="vendor-action map-action"
+                            >
+                                Get Directions
+                            </a>
+                        {% else %}
+                            <span class="no-map">
+                                Map location not provided
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">⌕</div>
+
+            {% if search_query %}
+                <h2>No Matching Vendors Found</h2>
+                <p>
+                    We could not find approved LPG vendors matching
+                    "{{ search_query }}". Try another vendor name,
+                    product, brand or location.
+                </p>
+            {% else %}
+                <h2>No Vendors Available Yet</h2>
+                <p>
+                    There are currently no approved LPG vendors in the
+                    directory. Please check again later.
+                </p>
+            {% endif %}
+
+            <a href="{% url 'vendors:list' %}" class="empty-reset">
+                View All Vendors
+            </a>
+
+        </div>
+
+    {% endif %}
+
 </div>
-
-{% if vendors %}
-
-    <div class="vendor-grid">
-
-        {% for vendor in vendors %}
-
-            <div class="vendor-item">
-
-                <h2>{{ vendor.business_name }}</h2>
-
-                <p><strong>Location:</strong> {{ vendor.town }}</p>
-
-                <p><strong>Address:</strong> {{ vendor.address }}</p>
-
-                <p><strong>Phone:</strong> {{ vendor.phone_number }}</p>
-
-                <p><strong>Email:</strong> {{ vendor.email }}</p>
-
-                {% if vendor.description %}
-                    <p>{{ vendor.description|truncatewords:20 }}</p>
-                {% endif %}
-
-            </div>
-
-        {% endfor %}
-
-    </div>
-
-{% else %}
-
-    <div class="empty-state">
-        <h2>No Vendors Available Yet</h2>
-        <p>There are currently no approved LPG vendors in the directory.</p>
-    </div>
-
-{% endif %}
 
 {% endblock %}

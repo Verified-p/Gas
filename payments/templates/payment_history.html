@@ -1,0 +1,456 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Payment History | GASLINK KISII{% endblock %}
+
+{% block extra_css %}
+<style>
+    .history-wrapper {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .history-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #172b4d;
+        margin-bottom: 7px;
+    }
+
+    .history-header p {
+        color: #64748b;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .back-link {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 8px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .back-link:hover {
+        background: #15803d;
+        color: white;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 21px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card strong {
+        color: #172b4d;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .history-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .history-card-header {
+        padding: 22px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .history-card-header h2 {
+        font-size: 18px;
+        color: #172b4d;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .payment-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+    .payment-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 16px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .payment-table td {
+        padding: 17px 16px;
+        border-top: 1px solid #edf0f4;
+        color: #334155;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .payment-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .reference {
+        font-weight: 600;
+        color: #172b4d;
+        overflow-wrap: anywhere;
+    }
+
+    .amount {
+        font-weight: 700;
+        color: #172b4d;
+        white-space: nowrap;
+    }
+
+    .method {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .method-mpesa {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .method-cod {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-pending,
+    .status-initiated {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-failed,
+    .status-cancelled {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .status-reversed {
+        background: #ede9fe;
+        color: #5b21b6;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 65px 20px;
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+        color: #172b4d;
+        font-size: 19px;
+        margin-bottom: 9px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state a {
+        display: inline-block;
+        padding: 11px 20px;
+        background: #16a34a;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .receipt {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .table-footer {
+        padding: 16px 20px;
+        background: #f8fafc;
+        border-top: 1px solid #e5e7eb;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .history-wrapper {
+            padding: 12px;
+            margin: 20px auto;
+        }
+
+        .history-header h1 {
+            font-size: 23px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 17px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="history-wrapper">
+
+    <!-- PAGE HEADER -->
+    <div class="history-header">
+
+        <div>
+            <h1>Payment History</h1>
+            <p>Track and manage your GASLINK KISII payment transactions.</p>
+        </div>
+
+        <a href="{% url 'orders:history' %}" class="back-link">
+            View My Orders
+        </a>
+
+    </div>
+
+
+    <!-- PAYMENT STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Transactions</span>
+            <strong>{{ total_payments|default:0 }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Successful Payments</span>
+            <strong>{{ successful_payments|default:0 }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending Payments</span>
+            <strong>{{ pending_payments|default:0 }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- PAYMENT HISTORY TABLE -->
+    <div class="history-card">
+
+        <div class="history-card-header">
+            <h2>All Transactions</h2>
+        </div>
+
+        {% if payments %}
+
+            <div class="table-responsive">
+
+                <table class="payment-table">
+
+                    <thead>
+                        <tr>
+                            <th>Payment Reference</th>
+                            <th>Order Number</th>
+                            <th>Payment Method</th>
+                            <th>Amount</th>
+                            <th>Transaction Date</th>
+                            <th>Status</th>
+                            <th>M-Pesa Receipt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for payment in payments %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="reference">
+                                        {{ payment.payment_reference }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ payment.order.order_number }}
+                                </td>
+
+                                <td>
+                                    {% if payment.method == 'MPESA' %}
+                                        <span class="method method-mpesa">
+                                            M-Pesa
+                                        </span>
+                                    {% else %}
+                                        <span class="method method-cod">
+                                            Cash on Delivery
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="amount">
+                                        KSh {{ payment.amount|floatformat:2 }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ payment.created_at|date:"d M Y" }}
+                                    <br>
+                                    <span class="receipt">
+                                        {{ payment.created_at|date:"H:i" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if payment.status == 'SUCCESS' %}
+                                        <span class="status status-success">
+                                            Successful
+                                        </span>
+
+                                    {% elif payment.status == 'PENDING' %}
+                                        <span class="status status-pending">
+                                            Pending
+                                        </span>
+
+                                    {% elif payment.status == 'INITIATED' %}
+                                        <span class="status status-initiated">
+                                            Initiated
+                                        </span>
+
+                                    {% elif payment.status == 'FAILED' %}
+                                        <span class="status status-failed">
+                                            Failed
+                                        </span>
+
+                                    {% elif payment.status == 'CANCELLED' %}
+                                        <span class="status status-cancelled">
+                                            Cancelled
+                                        </span>
+
+                                    {% elif payment.status == 'REVERSED' %}
+                                        <span class="status status-reversed">
+                                            Reversed
+                                        </span>
+
+                                    {% else %}
+                                        <span class="status status-pending">
+                                            {{ payment.get_status_display }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if payment.mpesa_receipt_number %}
+                                        <strong>{{ payment.mpesa_receipt_number }}</strong>
+                                    {% else %}
+                                        <span class="receipt">Not available</span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                Showing your payment transactions, ordered from newest to oldest.
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">💳</div>
+
+                <h3>No Payment Transactions Yet</h3>
+
+                <p>
+                    You have not made any payments through GASLINK KISII.
+                    Your payment transactions will appear here once you start placing orders.
+                </p>
+
+                <a href="{% url 'products:list' %}">
+                    Browse LPG Products
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

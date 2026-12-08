@@ -242,27 +242,35 @@ def checkout(request):
                                 f'{product.name} is no longer available.'
                             )
 
-                        if int(quantity) < 1 or int(quantity) > product.stock_quantity:
+                        if (
+                            int(quantity) < 1
+                            or int(quantity) > product.stock_quantity
+                        ):
                             raise ValidationError(
                                 f'Insufficient stock for {product.name}. '
                                 f'Available quantity: {product.stock_quantity}.'
                             )
 
-                    # Group the locked products by vendor.
+                    # Group products according to their vendors.
                     grouped_items = defaultdict(list)
 
                     for product_id, quantity in cart.items():
                         product = locked_map[int(product_id)]
+
                         grouped_items[product.vendor_id].append(
                             (product, int(quantity))
                         )
 
                     # Create one order for each vendor.
                     for vendor_id, items in grouped_items.items():
+
                         vendor = items[0][0].vendor
 
                         order_subtotal = sum(
-                            (product.price * quantity for product, quantity in items),
+                            (
+                                product.price * quantity
+                                for product, quantity in items
+                            ),
                             Decimal('0.00')
                         )
 
@@ -281,7 +289,9 @@ def checkout(request):
                             total_amount=order_subtotal + delivery_fee,
                         )
 
+                        # Create order items and update stock.
                         for product, quantity in items:
+
                             OrderItem.objects.create(
                                 order=order,
                                 product=product,
@@ -306,13 +316,29 @@ def checkout(request):
 
                         created_orders.append(order)
 
-                # Only clear the cart after the transaction succeeds.
+                # Clear the cart only after successful order creation.
                 request.session[CART_SESSION_ID] = {}
+
                 request.session['gaslink_success_order_ids'] = [
                     order.id for order in created_orders
                 ]
+
                 request.session.modified = True
 
+                messages.success(
+                    request,
+                    'Your order has been created successfully. '
+                    'Please complete your payment.'
+                )
+
+                # One vendor: proceed directly to payment.
+                if len(created_orders) == 1:
+                    return redirect(
+                        'payments:pay',
+                        order_id=created_orders[0].id
+                    )
+
+                # Multiple vendors: show all orders separately.
                 return redirect('orders:success')
 
             except ValidationError as error:
@@ -334,19 +360,65 @@ def checkout(request):
 
 @login_required
 def order_success(request):
+    """
+    Display the orders created during the customer's latest checkout.
+
+    Each order must belong to the currently authenticated customer.
+    Multiple vendor orders are displayed in their original creation order.
+    """
+
     order_ids = request.session.get('gaslink_success_order_ids', [])
 
-    orders = Order.objects.filter(
-        id__in=order_ids,
-        customer=request.user
-    ).select_related('vendor').prefetch_related('items')
-
-    if not orders.exists():
+    # Ensure the session contains a valid list of order IDs.
+    if not isinstance(order_ids, (list, tuple)) or not order_ids:
+        messages.info(
+            request,
+            'No recent order confirmation was found. '
+            'You can view your previous orders below.'
+        )
         return redirect('orders:order_list')
 
-    return render(request, 'order_success.html', {
+    # Retrieve only orders belonging to the logged-in customer.
+    retrieved_orders = Order.objects.filter(
+        id__in=order_ids,
+        customer=request.user
+    ).select_related(
+        'vendor',
+        'customer'
+    ).prefetch_related(
+        'items'
+    )
+
+    # Preserve the order in which the orders were created.
+    orders_by_id = {
+        order.id: order for order in retrieved_orders
+    }
+
+    orders = [
+        orders_by_id[order_id]
+        for order_id in order_ids
+        if order_id in orders_by_id
+    ]
+
+    if not orders:
+        messages.info(
+            request,
+            'Your recent orders could not be found. '
+            'Please check your order history.'
+        )
+        return redirect('orders:order_list')
+
+    context = {
         'orders': orders,
-    })
+        'order_count': len(orders),
+    }
+
+    return render(
+        request,
+        'order_success.html',
+        context
+    )
+
 
 @login_required
 def order_list(request):

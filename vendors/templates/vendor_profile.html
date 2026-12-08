@@ -5,40 +5,94 @@
 
 {% block extra_css %}
 <style>
-    .vendor-card {
-        max-width: 800px;
-        margin: auto;
+    .profile-wrapper {
+        max-width: 1050px;
+        margin: 30px auto 50px;
+        padding: 0 15px;
     }
 
-    .vendor-header {
-        background: #087443;
+    .profile-header {
+        background: linear-gradient(135deg, #087443, #075b36);
         color: white;
-        padding: 30px;
-        border-radius: 12px 12px 0 0;
+        padding: 32px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        box-shadow: 0 5px 18px rgba(8,116,67,.14);
     }
 
-    .vendor-details {
-        padding: 30px;
-        background: white;
-        border-radius: 0 0 12px 12px;
+    .profile-header h1 {
+        font-size: 27px;
+        margin: 0 0 8px;
     }
 
-    .detail {
-        padding: 13px 0;
-        border-bottom: 1px solid #eee;
+    .profile-header p {
+        margin: 0;
+        opacity: .9;
+        line-height: 1.5;
     }
 
-    .detail strong {
+    .header-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .header-btn {
         display: inline-block;
-        width: 200px;
+        padding: 11px 17px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        background: white;
+        color: #087443;
+    }
+
+    .header-btn:hover {
+        background: #eaf5ee;
+    }
+
+    .header-btn.secondary {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.7);
+        color: white;
+    }
+
+    .status-panel {
+        background: white;
+        padding: 22px 25px;
+        border-radius: 12px;
+        margin: 22px 0;
+        border: 1px solid #e5ece7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .status-panel h3 {
+        margin: 0 0 6px;
+        color: #183b2b;
+        font-size: 17px;
+    }
+
+    .status-panel p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
     }
 
     .status {
         display: inline-block;
-        padding: 6px 13px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: bold;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .pending {
@@ -56,91 +110,765 @@
         color: #721c24;
     }
 
-    @media(max-width: 600px) {
-        .detail strong {
-            display: block;
-            width: auto;
-            margin-bottom: 4px;
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+        margin-bottom: 23px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e8eee9;
+        border-radius: 12px;
+        padding: 21px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    }
+
+    .stat-card span {
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .stat-card h2 {
+        color: #087443;
+        font-size: 27px;
+        margin: 10px 0 0;
+    }
+
+    .content-card {
+        background: white;
+        border: 1px solid #e8eee9;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    }
+
+    .card-heading {
+        border-bottom: 1px solid #edf1ee;
+        padding-bottom: 14px;
+        margin-bottom: 15px;
+    }
+
+    .card-heading h2 {
+        color: #183b2b;
+        font-size: 19px;
+        margin: 0 0 5px;
+    }
+
+    .card-heading p {
+        color: #718096;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 25px;
+    }
+
+    .detail {
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f2f0;
+        min-width: 0;
+    }
+
+    .detail-label {
+        display: block;
+        color: #829087;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .detail-value {
+        color: #26352c;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+    }
+
+    .detail.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .map-panel {
+        background: #f0f8f3;
+        border: 1px solid #d8eadf;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .map-panel h3 {
+        color: #087443;
+        margin: 0 0 10px;
+        font-size: 17px;
+    }
+
+    .map-panel p {
+        color: #4c6655;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .map-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .map-btn {
+        display: inline-block;
+        padding: 11px 16px;
+        border-radius: 7px;
+        background: #087443;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .map-btn:hover {
+        background: #065c35;
+    }
+
+    .map-btn.outline {
+        background: white;
+        color: #087443;
+        border: 1px solid #087443;
+    }
+
+    .empty-map {
+        color: #856404;
+        background: #fff8e1;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .service-tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .service-tag {
+        background: #e8f5ed;
+        color: #087443;
+        border-radius: 20px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .profile-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+    }
+
+    .profile-table th,
+    .profile-table td {
+        padding: 13px 12px;
+        text-align: left;
+        border-bottom: 1px solid #edf1ee;
+        font-size: 13px;
+    }
+
+    .profile-table th {
+        color: #64748b;
+        background: #f8faf9;
+    }
+
+    .profile-table td {
+        color: #334155;
+    }
+
+    .table-link {
+        color: #087443;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 25px 10px;
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .profile-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    @media(max-width: 700px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-header {
+            padding: 24px 20px;
+        }
+
+        .profile-header h1 {
+            font-size: 23px;
+        }
+
+        .content-card {
+            padding: 19px;
+        }
+
+        .profile-footer {
+            flex-direction: column;
+        }
+
+        .profile-footer a {
+            text-align: center;
         }
     }
 </style>
 {% endblock %}
 
+
 {% block content %}
 
-<div class="vendor-card">
+<div class="profile-wrapper">
 
-    <div class="vendor-header">
-        <h1>{{ vendor.business_name }}</h1>
-        <p>GASLINK KISII Vendor Profile</p>
+    <!-- ===================================== -->
+    <!-- BUSINESS HEADER -->
+    <!-- ===================================== -->
+
+    <div class="profile-header">
+
+        <div>
+            <h1>{{ vendor.business_name }}</h1>
+
+            <p>
+                GASLINK KISII Business Profile
+                {% if vendor.town %}
+                    | {{ vendor.town }}
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="header-actions">
+
+            <a href="{% url 'vendors:edit' %}" class="header-btn">
+                Edit Business Profile
+            </a>
+
+            {% if vendor.status == 'APPROVED' %}
+                <a href="{% url 'vendors:dashboard' %}"
+                   class="header-btn secondary">
+                    Vendor Dashboard
+                </a>
+            {% endif %}
+
+        </div>
+
     </div>
 
-    <div class="vendor-details">
 
-        <h2>Business Information</h2>
+    <!-- ===================================== -->
+    <!-- APPROVAL STATUS -->
+    <!-- ===================================== -->
 
-        <div class="detail">
-            <strong>Business Name:</strong>
-            {{ vendor.business_name }}
-        </div>
+    <div class="status-panel">
 
-        <div class="detail">
-            <strong>Owner:</strong>
-            {{ vendor.owner.get_full_name|default:vendor.owner.username }}
-        </div>
-
-        <div class="detail">
-            <strong>Registration Number:</strong>
-            {{ vendor.business_registration_number|default:"Not provided" }}
-        </div>
-
-        <div class="detail">
-            <strong>Phone Number:</strong>
-            {{ vendor.phone_number }}
-        </div>
-
-        <div class="detail">
-            <strong>Email:</strong>
-            {{ vendor.email }}
-        </div>
-
-        <div class="detail">
-            <strong>Address:</strong>
-            {{ vendor.address }}
-        </div>
-
-        <div class="detail">
-            <strong>Town:</strong>
-            {{ vendor.town }}
-        </div>
-
-        <div class="detail">
-            <strong>Description:</strong>
-            {{ vendor.description|default:"No description provided." }}
-        </div>
-
-        <div class="detail">
-            <strong>Application Status:</strong>
+        <div>
+            <h3>Vendor Application Status</h3>
 
             {% if vendor.status == 'PENDING' %}
-                <span class="status pending">Pending Approval</span>
+
+                <p>Your application is awaiting administrator review.</p>
+
             {% elif vendor.status == 'APPROVED' %}
-                <span class="status approved">Approved</span>
+
+                <p>Your business has been approved to operate on GASLINK KISII.</p>
+
             {% else %}
-                <span class="status rejected">Rejected</span>
+
+                <p>Your application was not approved. Please contact the administrator.</p>
+
             {% endif %}
+        </div>
+
+        <div>
+
+            {% if vendor.status == 'PENDING' %}
+
+                <span class="status pending">Pending Approval</span>
+
+            {% elif vendor.status == 'APPROVED' %}
+
+                <span class="status approved">Approved</span>
+
+            {% else %}
+
+                <span class="status rejected">Rejected</span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- BUSINESS STATISTICS -->
+    <!-- ===================================== -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Products</span>
+            <h2>{{ product_count|default:0 }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Orders</span>
+            <h2>{{ order_count|default:0 }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Business Location</span>
+
+            <h2 style="font-size:18px;">
+                {% if vendor.has_map_location or vendor.google_maps_url %}
+                    <span style="color:#087443;">Location Added</span>
+                {% else %}
+                    <span style="color:#b7791f;">Not Added</span>
+                {% endif %}
+            </h2>
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- BUSINESS INFORMATION -->
+    <!-- ===================================== -->
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <h2>Business Information</h2>
+            <p>Registered details about your LPG business.</p>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <span class="detail-label">Business Name</span>
+                <div class="detail-value">{{ vendor.business_name }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Business Owner</span>
+                <div class="detail-value">
+                    {{ vendor.owner.get_full_name|default:vendor.owner.username }}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Registration Number</span>
+                <div class="detail-value">
+                    {{ vendor.business_registration_number|default:"Not provided" }}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Business Phone</span>
+                <div class="detail-value">{{ vendor.phone_number }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Business Email</span>
+                <div class="detail-value">{{ vendor.email }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Website</span>
+                <div class="detail-value">
+                    {% if vendor.website %}
+                        <a href="{{ vendor.website }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="table-link">
+                            Visit Website
+                        </a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="detail full-width">
+                <span class="detail-label">Business Description</span>
+                <div class="detail-value">
+                    {{ vendor.description|default:"No business description provided."|linebreaksbr }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- BUSINESS LOCATION -->
+    <!-- ===================================== -->
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <h2>Business Location</h2>
+            <p>Location information customers can use to find your business.</p>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <span class="detail-label">Physical Address</span>
+                <div class="detail-value">{{ vendor.address }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Nearby Landmark</span>
+                <div class="detail-value">
+                    {{ vendor.landmark|default:"Not provided" }}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Town</span>
+                <div class="detail-value">{{ vendor.town }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">County</span>
+                <div class="detail-value">{{ vendor.county }}</div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">GPS Latitude</span>
+                <div class="detail-value">
+                    {{ vendor.latitude|default:"Not provided" }}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">GPS Longitude</span>
+                <div class="detail-value">
+                    {{ vendor.longitude|default:"Not provided" }}
+                </div>
+            </div>
+
         </div>
 
         <br>
 
+        <div class="map-panel">
+
+            <h3>📍 Google Maps Location</h3>
+
+            {% if vendor.has_map_location or vendor.google_maps_url %}
+
+                <p>
+                    Your business location information is available.
+                    Customers can use Google Maps to find your business.
+                </p>
+
+                <div class="map-actions">
+
+                    {% if map_location %}
+                        <a href="{{ map_location }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="map-btn">
+                            Get Directions
+                        </a>
+                    {% endif %}
+
+                    {% if vendor.google_maps_url %}
+                        <a href="{{ vendor.google_maps_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="map-btn outline">
+                            Open Shared Map
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-map">
+                    You have not added your Google Maps location yet.
+                    Update your business profile to help customers find you.
+                </div>
+
+                <div class="map-actions">
+                    <a href="{% url 'vendors:edit' %}" class="map-btn">
+                        Add Business Location
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- BUSINESS SERVICES -->
+    <!-- ===================================== -->
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <h2>Business Services</h2>
+            <p>Delivery and collection services offered by your business.</p>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <span class="detail-label">Operating Hours</span>
+                <div class="detail-value">
+                    {{ vendor.business_hours|default:"Not provided" }}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Delivery Availability</span>
+                <div class="detail-value">
+                    {% if vendor.delivery_available %}
+                        <span style="color:#087443;">Available</span>
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="detail">
+                <span class="detail-label">Customer Pickup</span>
+                <div class="detail-value">
+                    {% if vendor.pickup_available %}
+                        <span style="color:#087443;">Available</span>
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="detail full-width">
+                <span class="detail-label">Delivery Service Areas</span>
+                <div class="detail-value">
+                    {{ vendor.service_area|default:"Not provided"|linebreaksbr }}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="service-tags">
+
+            {% if vendor.delivery_available %}
+                <span class="service-tag">Delivery Service</span>
+            {% endif %}
+
+            {% if vendor.pickup_available %}
+                <span class="service-tag">Customer Pickup</span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- RECENT PRODUCTS -->
+    <!-- ===================================== -->
+
+    {% if vendor.status == 'APPROVED' %}
+
+        <div class="content-card">
+
+            <div class="card-heading">
+                <h2>Your Marketplace Products</h2>
+                <p>Products currently registered under your business.</p>
+            </div>
+
+            {% if products %}
+
+                <div class="table-wrapper">
+
+                    <table class="profile-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for product in products|slice:":5" %}
+
+                                <tr>
+                                    <td>{{ product.name }}</td>
+
+                                    <td>
+                                        KSh {{ product.price|floatformat:2 }}
+                                    </td>
+
+                                    <td>{{ product.stock_quantity }}</td>
+
+                                    <td>
+                                        {% if product.is_available and product.stock_quantity > 0 %}
+                                            <span style="color:#087443;font-weight:700;">
+                                                Available
+                                            </span>
+                                        {% else %}
+                                            <span style="color:#b7791f;font-weight:700;">
+                                                Unavailable
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    You have not added any products to the marketplace yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- RECENT ORDERS -->
+        <!-- ===================================== -->
+
+        <div class="content-card">
+
+            <div class="card-heading">
+                <h2>Recent Customer Orders</h2>
+                <p>Your latest orders received through GASLINK KISII.</p>
+            </div>
+
+            {% if recent_orders %}
+
+                <div class="table-wrapper">
+
+                    <table class="profile-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Customer</th>
+                                <th>Order Status</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for order in recent_orders %}
+
+                                <tr>
+                                    <td>{{ order.order_number }}</td>
+
+                                    <td>
+                                        {{ order.customer.get_full_name|default:order.customer.username }}
+                                    </td>
+
+                                    <td>{{ order.get_status_display }}</td>
+
+                                    <td>
+                                        KSh {{ order.total_amount|floatformat:2 }}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <br>
+
+                <a href="{% url 'vendors:orders' %}" class="table-link">
+                    View All Orders →
+                </a>
+
+            {% else %}
+
+                <div class="empty-state">
+                    You have not received any customer orders yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ===================================== -->
+    <!-- FOOTER ACTIONS -->
+    <!-- ===================================== -->
+
+    <div class="profile-footer">
+
+        <a href="{% url 'vendors:edit' %}" class="map-btn">
+            Edit Business Profile
+        </a>
+
         {% if vendor.status == 'APPROVED' %}
-            <a href="{% url 'vendors:dashboard' %}" class="btn">
+
+            <a href="{% url 'vendors:dashboard' %}" class="map-btn">
                 Open Vendor Dashboard
             </a>
-        {% elif vendor.status == 'PENDING' %}
-            <p>Your application is being reviewed. Please check again later.</p>
+
         {% else %}
-            <p>Your application was not approved. Please contact the administrator for clarification.</p>
+
+            <a href="{% url 'vendors:list' %}" class="map-btn outline">
+                Browse Other Vendors
+            </a>
+
         {% endif %}
 
     </div>
