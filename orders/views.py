@@ -85,7 +85,7 @@ def cart_view(request):
         'cart_count': sum(item['quantity'] for item in cart_items),
     }
 
-    return render(request, 'orders/cart.html', context)
+    return render(request, 'cart.html', context)
 
 @require_POST
 def add_to_cart(request, product_id):

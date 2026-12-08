@@ -6,8 +6,8 @@
 {% block extra_css %}
 <style>
     .product-form-wrapper {
-        max-width: 800px;
-        margin: auto;
+        max-width: 850px;
+        margin: 30px auto;
     }
 
     .form-heading {
@@ -16,6 +16,11 @@
 
     .form-heading h1 {
         color: #087443;
+        margin-bottom: 8px;
+    }
+
+    .form-heading p {
+        color: #64748b;
     }
 
     .product-form-card {
@@ -25,13 +30,107 @@
         box-shadow: 0 3px 15px rgba(0,0,0,0.05);
     }
 
-    .product-form-card label {
+    .product-form-card h2 {
+        color: #087443;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d5ddd7;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #087443;
+        box-shadow: 0 0 0 3px rgba(8,116,67,0.1);
+    }
+
+    .form-help {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .field-error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .error-summary {
+        background: #fef2f2;
+        color: #b91c1c;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-submit {
+        background: #087443;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        background: #065c35;
+    }
+
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        border: 1px solid #d5ddd7;
+        color: #475569;
+        border-radius: 8px;
+        text-decoration: none;
         font-weight: 600;
     }
 
-    .product-form-card button {
-        margin-top: 15px;
-        min-width: 150px;
+    .btn-cancel:hover {
+        background: #f1f5f9;
+    }
+
+    .category-notice {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        padding: 13px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
     }
 </style>
 {% endblock %}
@@ -42,26 +141,70 @@
 
     <div class="form-heading">
         <h1>Add New Product</h1>
-        <p>List your LPG products for customers to discover.</p>
+        <p>List your LPG products for customers to discover on GASLINK KISII.</p>
     </div>
 
     <div class="product-form-card">
 
         <h2>Product Information</h2>
 
-        <br>
+        {% if form.errors %}
+            <div class="error-summary">
+                Please correct the errors below before submitting your product.
+            </div>
+        {% endif %}
+
+        {% if form.category.field.queryset.count == 0 %}
+            <div class="category-notice">
+                No product categories are currently available.
+                Please contact the administrator to add product categories
+                before listing your product.
+            </div>
+        {% endif %}
 
         <form method="POST" enctype="multipart/form-data">
 
             {% csrf_token %}
 
-            {{ form.as_p }}
+            {% for field in form %}
+                <div class="form-group">
 
-            <button type="submit">Add Product</button>
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
 
-            <a href="{% url 'products:list' %}" class="btn">
-                Cancel
-            </a>
+                        {% if field.field.required %}
+                            <span style="color: #dc2626;">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="field-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn-submit">
+                    Add Product
+                </button>
+
+                <a href="{% url 'products:list' %}" class="btn-cancel">
+                    Cancel
+                </a>
+
+            </div>
 
         </form>
 
